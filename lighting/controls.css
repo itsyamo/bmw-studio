@@ -1,0 +1,65 @@
+/* Shared light controls can sit on either a dark frame or a light workbench. */
+body button.m3-light-btn,
+body .m3-light-panel,
+body .m3-light-panel * { box-sizing:border-box; text-transform:none; letter-spacing:normal; font-family:Inter,system-ui,sans-serif; -webkit-tap-highlight-color:transparent }
+body button.m3-light-btn {
+  display:inline-flex; align-items:center; justify-content:center; gap:8px; white-space:nowrap;
+  background:rgba(25,29,36,.93); color:#f4f6f9; border:1px solid rgba(155,164,180,.27);
+  padding:0 11px; border-radius:10px; height:38px; max-width:145px; width:auto; flex-shrink:0;
+  font-size:12px; font-weight:550; line-height:1; margin:0; cursor:pointer; position:relative;
+  box-shadow:0 1px 2px #1113; transition:background .15s, border-color .15s;
+}
+body button.m3-light-btn:hover,body button.m3-light-btn[aria-expanded=true]{background:#303743;border-color:#77869a}
+body button.m3-light-btn svg,body .m3-light-panel svg {width:18px;height:18px;flex:none;display:block;stroke:currentColor;stroke-width:1.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+body button.m3-light-btn svg:last-child {width:13px;height:13px;color:#bbbfcb}
+body button.m3-light-btn span {display:inline;font:inherit;color:inherit;line-height:inherit}
+body button.m3-light-btn[aria-busy=true] svg:first-child {animation:ml-spin 3s linear infinite}
+@keyframes ml-spin { to{transform:rotate(360deg)} }
+body .m3-light-panel[hidden],body .m3-light-panel [hidden]{display:none!important}
+body .m3-light-panel {
+  --ml-text:#f6f7fa;--ml-sub:#c3cad5;--ml-line:#373c45;--ml-accent:#9ac6ff;
+  display:block; position:fixed; inset:auto; z-index:2147483500; width:min(346px,calc(100vw - 24px));
+  padding:16px 18px 13px; margin:0; border:1px solid #ffffff26; border-radius:18px;
+  color:var(--ml-text); color-scheme:dark; background:rgba(25,28,34,.98); font-size:13px; font-weight:500; line-height:1.4;
+  box-shadow:0 12px 56px #0609115c,0 1px 4px #06091128; isolation:isolate; overflow:auto; overscroll-behavior:contain; text-align:left;
+}
+body .m3-light-panel button {display:flex;align-items:center;justify-content:center;padding:0;border:0;margin:0;background:none;color:var(--ml-sub);cursor:pointer;height:auto;min-height:0;font:inherit;box-shadow:none;transition:background .15s,border-color .15s}
+body .m3-light-panel .ml-heading{display:flex;align-items:center;gap:10px;margin-bottom:15px}
+body .m3-light-panel .ml-heading strong{flex:1;font-size:16px;font-weight:640;letter-spacing:-.35px}
+body .m3-light-panel .ml-heading button{font-size:12px;background:none;border-radius:8px;height:29px;padding:0 7px}
+body .m3-light-panel .ml-heading .ml-close{width:30px;background:#ffffff0c;color:white}
+body .m3-light-panel .ml-heading button:hover{background:#ffffff1a}
+body .m3-light-panel .ml-modes{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding-bottom:17px;border-bottom:1px solid var(--ml-line)}
+body .m3-light-panel .ml-modes button{flex-direction:column;gap:6px;min-width:0;min-height:66px;font-size:11px;line-height:1.2;background:#0f1217;border-radius:10px;border:1px solid #ffffff10;white-space:nowrap}
+body .m3-light-panel .ml-modes button:hover{background:#282d35}
+body .m3-light-panel .ml-modes button[aria-pressed=true]{color:#fff;border-color:var(--ml-accent);background:#253447}
+body .m3-light-panel [data-ml] span {display:block;width:36px;height:36px;border-radius:50%;box-shadow:inset 0 0 3px #fff6,0 4px 4px #0006;transform:rotate(-20deg)}
+body .m3-light-panel [data-ml=studio] span {background:radial-gradient(ellipse at 33% 19%,white 1%,transparent 38%),linear-gradient(180deg,#89919e,#e7edf3 22%,#69717d 30%,#15191e 54%,#545b66 71%,#171b20 93%)}
+body .m3-light-panel [data-ml=daylight] span {background:radial-gradient(ellipse at 32% 26%,white 3%,transparent 20%),linear-gradient(#527fa8,#99c5f2 29%,#ecf7ff 51%,#656d72 54%,#908e88 73%,#c1c4c6)}
+body .m3-light-panel [data-ml=golden] span {background:radial-gradient(circle at 30% 44%,#fffce5 4%,#ffa34f99 17%,transparent 38%),linear-gradient(#614756,#e49064 34%,#ffdba6 52%,#372525 55%,#724631 82%,#3e2c2c)}
+body .m3-light-panel [data-ml=alpine] span {background:radial-gradient(circle at 58% 31%,#fff 1%,transparent 24%),linear-gradient(#698db3,#bbddff 34%,#69707b 42%,#344640 56%,#97a875 65%,#3a4040 80%,#171a23)}
+body .m3-light-panel [data-ml=city] span {background:radial-gradient(circle at 22% 54%,#f7c35c,transparent 22%),radial-gradient(ellipse at 74% 53%,#9de0ff,transparent 20%),linear-gradient(#060a19,#253966 37%,#9e87a2 47%,#1e2834 60%,#152046 78%,#11161d)}
+body .m3-light-panel [data-ml=garage] span {background:linear-gradient(125deg,transparent 18%,#fff 24%,transparent 28% 52%,#ffc786 54%,transparent 62%),linear-gradient(#4c4b4a,#9f8e7d 25%,#272523 33%,#141414 60%,#655649 84%,#1c1814)}
+body .m3-light-panel label.ml-control{display:grid;grid-template-columns:1fr auto;align-items:center;row-gap:6px;margin:14px 0 0;line-height:18px;font:inherit;color:inherit}
+body .m3-light-panel .ml-control output{background:none;width:auto;color:var(--ml-sub);font-size:12px;font-variant-numeric:tabular-nums;text-align:right;padding:0}
+body .m3-light-panel input[type=range]{width:100%;grid-column:1/-1;min-width:0;appearance:none;margin:0;padding:0;height:18px;border:0;border-radius:3px;box-shadow:none;cursor:pointer;background:linear-gradient(to right,var(--ml-accent) var(--ml-pos),#484f5a var(--ml-pos)) center / 100% 3px no-repeat;accent-color:var(--ml-accent)}
+body .m3-light-panel input[type=range]::-webkit-slider-thumb{appearance:none;width:14px;height:14px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 1px #1114,0 1px 4px #0006}
+body .m3-light-panel .ml-shadows{display:flex;align-items:center;gap:10px;justify-content:space-between;cursor:pointer;position:relative;border-top:1px solid var(--ml-line);padding:14px 0 1px;margin:13px 0 0;font:inherit;color:inherit}
+body .m3-light-panel .ml-shadows input{opacity:0;position:absolute;top:0;right:0;width:1px;height:1px}
+body .m3-light-panel .ml-shadows span{position:relative;display:flex;align-items:center;width:36px;height:21px;flex:none;background:#444c59;border-radius:20px;transition:background .15s}
+body .m3-light-panel .ml-shadows span:after{content:'';position:absolute;left:3px;width:15px;height:15px;border-radius:50%;background:white;transition:transform .15s}
+body .m3-light-panel .ml-shadows input:checked+span{background:#609af0}
+body .m3-light-panel .ml-shadows input:checked+span:after{transform:translateX(15px)}
+body button.m3-light-btn:focus-visible,body .m3-light-panel :focus-visible,body .m3-light-panel input:focus-visible+span {outline:2px solid #72b2ff;outline-offset:2px}
+body .m3-light-panel .ml-message{padding:10px 0 1px;font-size:12px;color:var(--ml-sub)}
+@media(max-width:760px) {
+  body button.m3-light-btn {width:36px;height:36px;padding:0;min-width:36px}
+  body button.m3-light-btn svg:last-child,body button.m3-light-btn span {display:none}
+}
+@media(max-width:360px) {
+  body .m3-light-panel{padding:13px 11px}
+  body .m3-light-panel .ml-modes button{font-size:9.5px}
+}
+@media(prefers-reduced-motion:reduce) {
+  body button.m3-light-btn[aria-busy=true] svg:first-child{animation:none}
+}

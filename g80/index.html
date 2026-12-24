@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>G80 parts fitter</title>
+<meta name="claude:search" content="Interactive 3D configurator for a BMW G80 M3 sedan. Starts from the factory car. Pick grilles, a front mount intake, wheels, lips, spoilers, diffusers, mirrors, brakes and suspension from the IND Distribution catalog and RK Tunes and see each one fitted to the car, with prices and store links. Also called a car mod visualizer or virtual fitting room. Loads a .glb car model too.">
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:500;font-display:swap;src:url(fonts/barlow-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:600;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:500;font-display:swap;src:url(fonts/barlow-condensed-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#151617);--ink:light-dark(#121314,#f2f2f0);--mut:light-dark(#5a5e61,#a3a7aa);--line:light-dark(#dddeda,#2d2f31);--acc:light-dark(#c91d18,#ff5a4f);--on:light-dark(#fff,#16090a);--fill:light-dark(#f0f0ed,#212325);--stage:#0b0d11}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,"Segoe UI",Arial,sans-serif;overflow:hidden}
+h1,h2,.num{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:600;margin:0;line-height:1.05}
+button,input{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+a{color:inherit;text-underline-offset:3px}:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#ttl>a{display:block;width:max-content;pointer-events:auto;color:inherit;font-size:15px;font-weight:600;padding:10px 0;margin-top:-10px;text-decoration:none}
+#ttl>a:before{content:'‹';margin-right:6px}#ttl>a:hover{text-decoration:underline}
+@media(max-width:860px){#ttl>a{margin-top:-10px;padding-bottom:4px;font-size:13px}}
+</style></head><body>
+<style>
+main{display:grid;height:100dvh;grid-template:minmax(0,1fr)/minmax(0,1fr) minmax(340px,410px)}
+#stage{color-scheme:dark;position:relative;background:var(--stage);color:var(--ink);overflow:hidden;user-select:none;-webkit-user-select:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}#cv:active{cursor:grabbing}
+#ttl{position:absolute;left:22px;top:18px;pointer-events:none;max-width:60%}#ttl h1{font-size:clamp(28px,3.6vw,44px)}#ttl p{margin:4px 0 0;font-size:15px;color:var(--mut)}
+#cmp{display:flex;background:var(--bg);border-radius:6px;overflow:hidden}#cmp button{padding:0 14px;min-height:44px;font-weight:500}#cmp [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+/* the picture can be bright now, so the white lettering sits on a soft shade top and bottom */
+.scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgb(8 10 13/.62),rgb(8 10 13/.30) 62px,transparent 132px),linear-gradient(transparent calc(100% - 150px),rgb(8 10 13/.34) calc(100% - 78px),rgb(8 10 13/.72))}
+#stage[data-light=garage] .scrim{opacity:.8}
+#top{position:absolute;right:18px;top:18px;display:flex;gap:8px;align-items:center}#light{min-width:0;display:flex}#light button{height:44px}#light:empty{display:none}@media(max-width:760px){#light button{width:44px}}
+#foot{position:absolute;left:0;right:0;bottom:0;padding:0 18px 14px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px 24px;flex-wrap:wrap;pointer-events:none}#foot>*{pointer-events:auto}
+#views{display:flex;gap:2px;flex-wrap:wrap}#views button{min-height:44px;padding:0 11px;font-weight:500;border-radius:5px}#views button:hover{background:color-mix(in srgb,var(--bg) 60%,transparent)}
+#views [aria-pressed=true]{background:color-mix(in srgb,var(--ink) 16%,transparent)}
+#paint{display:flex;align-items:center;flex-wrap:wrap}#paint button,#paint label{width:34px;height:44px;display:grid;place-items:center;cursor:pointer;position:relative}#paint i{width:24px;height:24px;border-radius:50%;display:block;box-shadow:inset 0 0 0 1px rgb(128 128 128/.5)}#paint [aria-pressed=true] i{box-shadow:0 0 0 2px var(--stage),0 0 0 4px var(--ink)}#paint input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}#pn{font-size:15px;margin-left:8px;font-weight:500}
+.dot{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;display:grid;place-items:center;will-change:transform}.dot::before{content:"";width:13px;height:13px;border-radius:50%;background:var(--bg);border:3px solid var(--acc);transition:transform .15s}.dot:hover::before,.dot:focus-visible::before{transform:scale(1.45)}
+.dot span{position:absolute;top:35px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:500;padding:3px 8px;border-radius:4px;white-space:nowrap;opacity:0;pointer-events:none}.dot:hover span,.dot:focus-visible span{opacity:1}
+#load{position:absolute;inset:0;display:grid;place-content:center;gap:10px;background:var(--stage);text-align:center}#load b{font:600 26px "Barlow Condensed","Arial Narrow",sans-serif}#load div{width:220px;height:4px;background:color-mix(in srgb,var(--ink) 18%,transparent)}#load i{display:block;height:100%;width:0;background:var(--acc)}
+#drop{position:absolute;inset:14px;border:3px dashed var(--acc);border-radius:10px;display:none;place-items:center;background:color-mix(in srgb,var(--stage) 80%,transparent);font-weight:600;font-size:20px;pointer-events:none}.over #drop{display:grid}
+@media(max-width:860px){main{grid-template:minmax(0,46dvh) minmax(0,1fr)/minmax(0,1fr)}#ttl{left:14px;top:12px}#ttl p{display:none}#top{right:12px;top:10px;flex-direction:column-reverse;align-items:flex-end;gap:6px}.scrim{background:linear-gradient(rgb(8 10 13/.60),rgb(8 10 13/.22) 56px,transparent 108px),linear-gradient(transparent calc(100% - 128px),rgb(8 10 13/.42) calc(100% - 84px),rgb(8 10 13/.72))}#foot{padding:0 10px 2px;gap:0}#views,#paint{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}#views button{padding:0 6px;font-size:14.5px;flex:none}#pn{display:none}#paint button,#paint label{width:29px;flex:none}#paint i{width:20px;height:20px}}
+#stage.in :is(#paint,#dots,#sub),#stage.in #views .o,#stage:not(.in) #views .i,#stage.own #views .factory,#stage.own #access,#stage.in #access{display:none!important}
+#views :is(.o,.i){display:contents}
+#stage.in #foot{background:linear-gradient(transparent,#0c0e11e6);padding-top:26px}
+#stage.in #ttl{filter:drop-shadow(0 2px 4px #000)}
+#stage.in #views button{background:#11161b99;color:white;backdrop-filter:blur(6px)}
+#stage.in #views button[aria-pressed=true]{background:#404750}
+#access{display:flex;align-items:center;gap:6px}
+#access i{height:6px;width:6px;background:#faa57e;border-radius:50%}
+#access:not(.open) i{display:none}
+#access[aria-expanded=true]{background:#34373c}
+#openings{position:absolute;z-index:5;bottom:calc(100% + 3px);left:15px;background:#171a1ef7;color:#f8fafc;width:min(320px,calc(100% - 30px));box-shadow:0 16px 50px #0008;border:1px solid #ffffff25;border-radius:13px;padding:11px;backdrop-filter:blur(12px);font:500 13px Inter,Arial,sans-serif}
+#openings .gates{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+#openings button{display:flex;font:inherit;align-items:center;justify-content:center;gap:8px;min-height:37px;border:1px solid #ffffff12;border-radius:8px;background:#252930;color:#dce1ea}
+#openings button:hover{background:#333943}
+#openings [aria-pressed=true]{background:#edf1f6;color:#101219}
+#openings .ends{grid-column:1/-1}
+#openings .head{display:flex;justify-content:space-between;align-items:center;margin:0 1px 8px 5px;font-weight:600}
+#openings .head button{font-weight:400;font-size:12px;padding:0 9px;min-height:28px}
+#openings .head button:last-child{margin-left:6px}
+#openings .head b{margin-right:auto}
+@media(max-width:860px){#views{flex-wrap:nowrap;max-width:100%;overflow-x:auto;scrollbar-width:none}#views button{flex:none}#openings .gates{grid-template-columns:repeat(3,1fr)}#openings button{font-size:12px;min-height:34px}#openings .ends{grid-column:auto}}
+@media(max-height:415px){#openings{bottom:calc(100% - 6px);padding:7px}}
+</style>
+<main>
+<section id="stage" aria-label="3D view">
+  <canvas id="cv" tabindex="0" aria-label="Your car in 3D. Drag to turn it, scroll or pinch to zoom, or use the arrow keys."></canvas>
+  <div class="scrim"></div>
+  <div id="dots"></div>
+  <header id="ttl"><a href="../#g80/cars">All cars</a><h1>G80 M3 parts fitter</h1><p id="sub">Factory car. Tap a red dot, or pick a part from the list</p></header>
+  <div id="top"><div id="light"></div>
+  <div id="cmp" role="group" aria-label="Compare"><button id="c0" aria-pressed="false">Stock</button><button id="c1" aria-pressed="true">Your build</button></div></div>
+  <div id="foot">
+    <div id="openings" role="group" aria-label="Open and close panels" hidden>
+      <div class="head"><b>Doors &amp; trunk</b><button id="shut">Close all</button><button id="dismiss" aria-label="Hide panel controls">✕</button></div>
+      <div class="gates">
+        <button data-panel="0">Driver</button><button data-panel="1">Passenger</button>
+        <button data-panel="2">Rear left</button><button data-panel="3">Rear right</button>
+        <button data-panel="4" class="ends">Trunk</button>
+        <button data-panel="doors" class="ends">All doors</button>
+      </div>
+    </div>
+    <div id="views" role="group" aria-label="Camera"></div><div id="paint" role="group" aria-label="Paint color"></div></div>
+  <div id="drop">Drop your .glb car model here</div>
+  <div id="load" role="status"><b id="lt">Loading the car</b><div><i id="lb"></i></div></div>
+</section>
+<style>
+#panel{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;border-left:1px solid var(--line);background:var(--bg)}
+#tabs{display:flex;overflow-x:auto;padding:8px 10px 0;justify-content:space-between;scrollbar-width:none}#tabs button{flex:none;min-height:44px;padding:0 5px;font:600 17.5px "Barlow Condensed","Arial Narrow",sans-serif;color:var(--mut);border-bottom:3px solid transparent}#tabs [aria-selected=true]{color:var(--ink);border-color:var(--acc)}
+#find{padding:10px 16px;border-block:1px solid var(--line)}#q{width:100%;min-height:44px;border:0;border-radius:6px;background:var(--fill);padding:0 12px;font-size:16px}
+#list{overflow-y:auto;padding-bottom:24px;overscroll-behavior:contain}#list h2{font-size:23px;padding:20px 16px 6px}
+.row{border-bottom:1px solid var(--line)}.hd{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;padding:11px 16px;min-height:60px;align-items:center}.hd:hover{background:var(--fill)}
+.nm{font-weight:500;line-height:1.25}.br{font-size:14px;color:var(--mut);grid-row:2}.pr.np{font-size:15px;font-weight:500;color:var(--mut)}.pr{font-size:20px;grid-row:1/3;grid-column:2}
+.row.on{background:var(--fill)}.row.on .br::after{content:" (on the car)";color:var(--acc);font-weight:600}
+.bd{padding:0 16px 14px;display:grid;gap:10px}.bd p{margin:0;font-size:15px;color:var(--mut)}
+.bd .btn.alt{background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);justify-self:start}.sw{display:flex;flex-wrap:wrap;gap:6px}.sw button{display:flex;align-items:center;gap:7px;min-height:40px;padding:0 11px 0 8px;border:1px solid var(--line);border-radius:6px;font-size:14px;background:var(--bg)}.sw i{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1px rgb(128 128 128/.5);flex:none}.sw [aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:600}
+.ft{border-collapse:collapse;width:100%;font-size:15px;color:var(--ink)}.ft th,.ft td{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--line);font-weight:400;vertical-align:top}.ft thead th{font-weight:600}.ft tbody th{color:var(--mut);white-space:nowrap}#yours .sw{margin:12px 0 0}#yours h2{padding-top:0!important}
+.act{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.act a,.lnk{min-height:44px;display:inline-flex;align-items:center;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+input[type=range]{width:100%;accent-color:var(--acc);height:32px}
+#build{border-top:2px solid var(--ink);background:var(--bg)}#last{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:12px 16px;background:var(--fill);border-bottom:1px solid var(--line);font-size:15px}#last[hidden]{display:none}#last p{margin:0;flex:1 1 220px}#bl h3{font:600 18px "Barlow Condensed","Arial Narrow",sans-serif;margin:16px 0 4px}#bl .more{margin:8px 0 0;font-size:15px;color:var(--mut)}#bh{width:100%;display:flex;justify-content:space-between;align-items:baseline;padding:12px 16px;min-height:52px;gap:12px}#bh b,#bh .num{white-space:nowrap}#bh b{font:600 20px "Barlow Condensed","Arial Narrow",sans-serif}#bh .num{font-size:24px}
+#bl{padding:0 16px 12px;max-height:38dvh;overflow:auto}#bl ul{list-style:none;margin:0;padding:0}#bl li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 12px;align-items:center;border-top:1px solid var(--line);font-size:15px}#bl li button{min-width:44px;min-height:44px;text-align:right;text-decoration:underline;text-underline-offset:3px}#bl .warn{color:var(--acc);font-weight:500;font-size:15px;margin:8px 0}
+.note{padding:20px 16px 4px;font-size:15px;color:var(--mut)}.note p{margin:0 0 10px}.note h2{font-size:23px;color:var(--ink);padding:0 0 6px!important}.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:6px;background:var(--ink);color:var(--bg);font-weight:600;cursor:pointer}.btn.alt{background:var(--fill);color:var(--ink)}.btn[aria-pressed=true]{background:var(--acc);color:var(--on)}
+#mine .act{gap:8px;margin:8px 0}#err{color:var(--acc);font-weight:500}label.sl{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+@media(max-width:860px){#panel{border-left:0;border-top:1px solid var(--line)}#tabs{padding-top:2px}#find{padding:6px 12px}#list h2{padding-top:14px}#bh{padding:8px 16px;min-height:48px}}
+</style>
+<aside id="panel" aria-label="Parts">
+  <div id="tabs" role="tablist"></div>
+  <div id="find"><input id="q" type="search" placeholder="Search parts or brands" aria-label="Search parts or brands" autocomplete="off"></div>
+  <div id="list"></div>
+  <section id="build" aria-label="Your build"><div id="last" role="status" hidden></div><button id="bh" aria-expanded="false" aria-controls="bl"><b id="bn">Stock car</b><span class="num" id="bt"></span></button><div id="bl" hidden></div></section>
+</aside>
+</main>
+<script src="../garage/road.js"></script><script src="engine.js"></script><script src="model.js"></script><script src="fit.js"></script><script src="build.js"></script><script src="parts.js"></script><script src="../lighting/controls.js"></script><script src="app.js"></script>
+</body></html>

@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>M3 Studio · Review</title>
+<link rel="icon" href="../garage/mark.svg">
+<style>
+@font-face{font-family:Inter;src:url(../e46/s54-engine/assets/inter-latin.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{font:14px/1.5 Inter,system-ui,sans-serif;color:#f1f3f5;background:#0a0b0e;--line:#2b3038;--sec:#aeb5c2;--pad:clamp(18px,3.4vw,68px);--accent:#ee5149}
+*{margin:0;box-sizing:border-box;min-width:0}
+button,a{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-decoration:none}
+button:focus-visible,a:focus-visible{outline:3px solid #94c8fd;outline-offset:3px}
+header,nav,.bar,.meta,.badge,footer,.tabs{display:flex;align-items:center}
+header{gap:clamp(24px,5vw,80px);padding:0 var(--pad);height:68px;border-bottom:1px solid var(--line)}
+.badge{font-weight:690;font-size:18px;letter-spacing:-.7px;gap:9px}
+.badge img{height:20px}
+nav{height:100%;gap:28px}
+nav button{position:relative;font-weight:540;height:100%;color:var(--sec);padding:0 4px}
+nav button[aria-pressed=true],nav button:hover{color:white}
+nav button[aria-pressed=true]::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:var(--accent)}
+#counter{margin-left:auto;color:var(--sec);letter-spacing:.12em;font-size:12px;font-variant-numeric:tabular-nums}
+main{padding:24px var(--pad) 12px;max-width:2000px;margin:auto}
+.bar{justify-content:space-between;margin:0 0 16px;gap:20px}
+h1{font-weight:630;letter-spacing:-.8px;font-size:clamp(19px,2vw,30px);line-height:1.15}
+#spec,.meta,footer,.card small{color:var(--sec);font-size:12px}
+#spec{margin-top:6px;font-weight:510}
+#open,.navButton{display:inline-flex;align-items:center;justify-content:center;background:#edeff2;color:#121418;font-size:13px;font-weight:640;border-radius:9px;padding:11px 15px;gap:12px;white-space:nowrap}
+#open:hover{background:white}
+#open svg{height:15px;width:15px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(246px,20vw,350px);gap:20px}
+#stage,#reel{height:clamp(380px,calc(100dvh - 308px),1140px)}
+#stage{background:#07080a;border-radius:14px;border:1px solid #222730;position:relative;overflow:hidden;display:grid;place-items:center}
+#stage :is(video,img){width:100%;height:100%;object-fit:contain;position:absolute}
+#stage [hidden]{display:none}
+#stage img{cursor:zoom-in}
+#stage:fullscreen{height:100%;border-radius:0;border:0}
+#reel{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#41444b transparent;display:flex;flex-direction:column;gap:7px;padding:2px 7px 3px 2px}
+.card{display:flex;flex:none;align-items:center;text-align:left;padding:6px;gap:13px;border:1px solid transparent;border-radius:11px}
+.card img{width:41%;aspect-ratio:1.64;border-radius:7px;object-fit:cover;display:block}
+.card span{display:grid;gap:4px;font-size:13px;line-height:1.3;font-weight:560}
+.card small{font-weight:450;font-size:11px}
+.card:hover{background:#15181d}
+.card[aria-current=true]{background:#1d2229;border-color:#495262}
+.card[aria-current=true] small{color:#d1d7df}
+.meta{margin-top:15px;gap:12px}
+.navButton{background:#20242b;width:38px;height:36px;padding:0;color:#fff}
+.navButton svg{width:19px;height:19px}
+#full{margin-left:auto}
+.tabs{gap:6px}
+.meta a{padding:8px 6px}
+.meta button:hover{background:#343943}
+.meta a:hover,.meta a:focus-visible{text-decoration:underline;color:#eee}
+#note{font-size:13px;max-width:108ch;color:#bcc2cb;margin:15px 0 0;line-height:1.6;min-height:3.2em}
+footer{padding:16px 0;margin-top:18px;border-top:1px solid var(--line);gap:12px;justify-content:space-between;flex-wrap:wrap;font-size:11px}
+footer a{color:#d8e0ef;text-decoration:underline}
+@media(max-width:840px){
+  .layout{display:flex;flex-direction:column;gap:11px}
+  #stage{height:clamp(300px,calc(100svh - 393px),76vw)}
+  #reel{height:auto;flex-direction:row;overflow-x:auto;overflow-y:hidden;gap:6px;padding:4px 0 8px;scroll-snap-type:x proximity}
+  .card{display:flex;flex-direction:column;align-items:stretch;gap:7px;flex:0 0 131px;scroll-snap-align:start}
+  .card img{width:100%}
+  .card span,.card small{font-size:11px}
+  #note{min-height:0;margin-top:8px}
+  header{height:59px;gap:20px}
+  nav{gap:13px}
+  .bar{margin:0 0 13px}
+  #stage:fullscreen{height:100%}
+}
+@media(max-width:535px){
+  header{height:auto;padding-top:13px;flex-wrap:wrap;gap:6px}
+  .badge{font-size:16px}.badge img{height:17px}
+  nav{order:3;width:100%;height:39px;justify-content:space-between;font-size:13px}
+  main{padding-top:18px}
+  #spec{font-size:11px}
+  .bar{gap:7px}
+  #open{padding:10px 11px;gap:6px;font-size:11px}
+  #stage{height:clamp(203px,66vw,340px);border-radius:10px}
+  #stage:fullscreen{height:100%}
+  .meta{font-size:11px;gap:7px;margin-top:8px;white-space:nowrap}
+  .meta a{padding-inline:2px}
+  .meta #type{font-size:10px;font-variant-numeric:tabular-nums}
+  .meta #type span{display:none}
+  .navButton{width:33px;height:34px}
+  #note{font-size:12px}
+  footer{margin-top:12px}
+}
+@media(max-height:510px) and (orientation:landscape){
+  header{height:43px}main{padding-top:11px}
+  .layout{display:grid;grid-template-columns:1fr 180px}#stage,#reel{height:60svh}
+  #reel{flex-direction:column;overflow-y:auto}
+  .card{flex:0 0 auto;flex-direction:row;align-items:center}.card img{width:40%}
+}
+</style>
+<body>
+<header>
+  <a class="badge" href="../" title="Return to the studio"><img src="../garage/mark.svg" alt="">M3 Studio</a>
+  <nav aria-label="Model"></nav>
+  <span id="counter"></span>
+</header>
+<main>
+  <div class="bar">
+    <div aria-live="polite"><h1 id="title"></h1><p id="spec"></p></div>
+    <a id="open"><span>Open in 3D</span><svg viewBox="0 0 18 18" stroke="currentColor" fill="none" stroke-width="1.8"><path d="M4 14 14 4M4 4h10v10"/></svg></a>
+  </div>
+  <section class="layout">
+    <div>
+      <div id="stage"><img alt="" id="still"><video controls playsinline hidden preload="metadata" id="movie"></video></div>
+      <div class="meta">
+        <div class="tabs">
+          <button class="navButton" id="prev" aria-label="Previous"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m12 4-6 6 6 6"/></svg></button>
+          <button class="navButton" id="next" aria-label="Next"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m8 4 6 6-6 6"/></svg></button>
+        </div>
+        <span id="type"></span>
+        <a id="full" target="_blank" rel="noopener">Full size ↗</a>
+        <a id="save" download>Save ↓</a>
+      </div>
+      <p id="note"></p>
+    </div>
+    <div id="reel" role="group" aria-label="Films and stills"></div>
+  </section>
+  <footer><span><a href="../">Back to M3 Studio</a></span><a href="credits.txt" target="_blank" rel="noopener">Credits and use</a></footer>
+</main>
+<script src="collection.js"></script>
+<script>
+const $=id=>document.getElementById(id),nav=document.querySelector('nav'),reel=$('reel'),video=$('movie'),still=$('still');
+let group,index,model;
+const pad=n=>String(n).padStart(2,'0');
+function updateLink(){
+  const row=group.items[index],base=new URL('../',location.href).href;
+  if(!row.video){$('open').href=base+row.url;return}
+  const [path,opts]=row.url.split('?'),query=new URLSearchParams(opts);
+  const at=Number(video.currentTime.toFixed(4));
+  if(group.id==='S54')query.set('at',at);
+  else{
+    const take=JSON.parse(query.get('take'));
+    take.t=Math.min(take.duration,at);
+    query.set('take',JSON.stringify(take));
+  }
+  $('open').href=base+path+'?'+query.toString();
+}
+video.onseeked=video.ontimeupdate=()=>{if(group?.items[index]?.video)updateLink()};
+$('open').onclick=()=>{video.pause();updateLink()};
+function select(i,focus=false){
+  index=(i+group.items.length)%group.items.length;
+  const row=group.items[index];
+  video.pause();video.hidden=!row.video;still.hidden=row.video;
+  video.removeAttribute('src');
+  if(row.video){video.poster=row.poster;video.src=row.src;video.setAttribute('aria-label',row.label);video.load()}
+  else{video.load();still.src=row.src;still.alt=group.name+' · '+row.label}
+  $('title').textContent=group.name+' · '+row.label;
+  $('counter').textContent=pad(index+1)+' / '+pad(group.items.length);
+  $('spec').textContent=group.description;
+  const kind=document.createElement('span');kind.textContent=row.video?'Film · ':'Still · ';
+  $('type').replaceChildren(kind,row.caption);
+  $('save').href=$('full').href=row.src;
+  $('save').download=row.src.split('/').at(-1);
+  updateLink();
+  $('open').title=row.video?'Open the current film position in 3D':'Inspect this view in 3D';
+  $('note').textContent=(row.video?'Pause a frame and choose Open in 3D to continue at that point. ':'')+group.notes;
+  Array.from(reel.children,(button,j)=>button.setAttribute('aria-current',j===index));
+  const b=reel.children[index];
+  if(focus)b.focus({preventScroll:true});
+  if(reel.scrollHeight>reel.clientHeight+4){
+    const r=reel.getBoundingClientRect(),s=b.getBoundingClientRect();
+    if(s.top<r.top||s.bottom>r.bottom)reel.scrollTop+=s.top-r.top-(r.height-s.height)*.5;
+  }else if(reel.scrollWidth>reel.clientWidth+4){
+    const r=reel.getBoundingClientRect(),s=b.getBoundingClientRect();
+    if(s.left<r.left||s.right>r.right)reel.scrollLeft+=s.left-r.left-(r.width-s.width)*.5;
+  }
+  history.replaceState(null,'','#'+row.id);
+}
+function show(g,i=0){
+  model=g;group=groups[model];
+  Array.from(nav.children,(b,j)=>b.setAttribute('aria-pressed',model===j));
+  reel.replaceChildren(...group.items.map((row,j)=>{
+    const b=document.createElement('button');b.className='card';
+    const img=document.createElement('img');img.src=row.thumb;img.alt='';
+    const s=document.createElement('span');s.textContent=row.label;
+    const info=document.createElement('small');info.textContent=(row.video?'▶  ':'')+row.caption;s.append(info);
+    b.append(img,s);b.onclick=()=>select(j);return b;
+  }));
+  reel.scrollTo(0,0);select(i);
+}
+let first=[0,0];
+groups.forEach((g,j)=>{
+  const b=document.createElement('button');b.textContent=g.id;b.onclick=()=>show(j);nav.append(b);
+  const i=g.items.findIndex(row=>row.id===location.hash.slice(1));
+  if(i>=0)first=[j,i];
+});
+$('prev').onclick=()=>select(index-1);$('next').onclick=()=>select(index+1);
+still.onclick=()=>document.fullscreenElement?document.exitFullscreen():$('stage').requestFullscreen?.();
+document.addEventListener('keydown',ev=>{
+  if(ev.target===video||ev.altKey||ev.metaKey||ev.ctrlKey||!['ArrowLeft','ArrowRight'].includes(ev.key))return;
+  ev.preventDefault();select(index+(ev.key==='ArrowRight'?1:-1),reel.contains(ev.target));
+});
+show(...first);
+</script>
+</body>
+</html>

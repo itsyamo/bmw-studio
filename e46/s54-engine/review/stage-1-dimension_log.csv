@@ -1,0 +1,347 @@
+part_id,feature,value_mm,source,confidence
+BLK_block,bore,87,"[B] BMW training pp. 3–8, 12–18",exact
+BLK_block,bore spacing,91,"[B] BMW training pp. 3–8, 12–18",exact
+ROT_crankshaft,stroke,91,"[B] BMW training pp. 3–8, 12–18",exact
+ROT_crankshaft,main journal diameter,60,"[B] BMW training pp. 3–8, 12–18",exact
+ROT_crankshaft,rod journal diameter,49,"[B] BMW training pp. 3–8, 12–18",exact
+ROT_rod,centre distance,139,"[B] BMW training pp. 3–8, 12–18",exact
+ROT_pin,diameter,21,"[B] BMW training pp. 3–8, 12–18",exact
+ROT_piston,maximum diameter,86.965,"[B] BMW training pp. 3–8, 12–18",exact
+ROT_main,running clearance limits,"0.02,0.05","[B] BMW training pp. 3–8, 12–18",exact
+ROT_main,end play limits,"0.08,0.16","[B] BMW training pp. 3–8, 12–18",exact
+ROT_rings,"top, second, oil ring heights","1.2,1.5,2.0","[B] BMW training pp. 3–8, 12–18",exact
+HED_valves,inlet and exhaust face diameters,"35,30.5","[B] BMW training pp. 3–8, 12–18",exact
+HED_valves,nominal stem diameter,6,"[B] BMW training pp. 3–8, 12–18",exact
+HED_valves,maximum lift,12,"[B] BMW training pp. 3–8, 12–18",exact
+HED_shim,diameter and operational range,"9,1.72,2.52","[B] BMW training pp. 3–8, 12–18",exact
+HED_valves,cold lash intake interval,"0.18,0.23","[B] BMW training pp. 3–8, 12–18",exact
+HED_valves,cold lash exhaust interval,"0.28,0.33","[B] BMW training pp. 3–8, 12–18",exact
+BLK_block,cylinder axes X,"0,91,182,273,364,455",[C] Derived from BMW nominal dimensions,exact
+BLK_block,bore web,4,[C] Derived from BMW nominal dimensions,exact
+ROT_crankshaft,throw,45.5,[C] Derived from BMW nominal dimensions,exact
+ROT_pin,height at BDC and TDC,"93.5,184.5",[C] Derived from BMW nominal dimensions,exact
+ROT_main,selected diametral clearance,0.035,[C] Derived from BMW nominal dimensions,exact
+ROT_main,selected axial play,0.12,[C] Derived from BMW nominal dimensions,exact
+ROT_rodbolt,diameter and pitch,"10,1.25",[K] BMW parts key (catalogue sizes only),exact
+TIM_seal,"ID, OD, width","48,65,10",[K] BMW parts key (catalogue sizes only),exact
+BLK_rearseal,"ID, OD, width","90,110,12",[K] BMW parts key (catalogue sizes only),exact
+ACC_damperbolt,"diameter, pitch, length","12,1.5,110",[K] BMW parts key (catalogue sizes only),exact
+REA_flywheelbolt,"diameter, pitch, length","12,1.5,50",[K] BMW parts key (catalogue sizes only),exact
+HED_valves,"stem diameters intake, exhaust","5.97,5.95",[K] BMW parts key (catalogue sizes only),exact
+HED_gasket,"listed thickness, installed thickness unknown",0.65,[K] BMW parts key (catalogue sizes only),exact
+HED_headbolt,diameter and length,"11,99",[K] BMW parts key (catalogue sizes only),exact
+S54_ROOT,mainX,"-45.5,45.5,136.5,227.5,318.5,409.5,500.5",[V] Midpoints only. No measured crank station drawing available,estimated
+S54_ROOT,mainBand,20,ACL replacement bearing listings,estimated
+S54_ROOT,thrustBand,24.94,ACL replacement bearing listings,estimated
+S54_ROOT,rodBand,16,ACL replacement bearing listings,estimated
+S54_ROOT,deck,217,"Engine catalogue and ZRP table, nominal replacement stack",estimated
+S54_ROOT,headHeight,146,"BMW service dimensions, standard head 146 ± 0.05, not measured on this unit",estimated
+S54_ROOT,pistonHeight,55.2,MAHLE 0832200 nominal,estimated
+S54_ROOT,compressionHeight,32.19,MAHLE 0832200 nominal,estimated
+S54_ROOT,pinLength,57,MAHLE 0832200 nominal,estimated
+S54_ROOT,panDrop,60,"BMW p. 6 rear seal photo proportion, referenced to 110 mm seal OD",estimated
+S54_ROOT,frontX,-55,"BMW pp. 5, 6, 12 casting photographs, approximate envelope",estimated
+S54_ROOT,rearX,520,"BMW pp. 5, 6, 12 casting photographs, approximate envelope",estimated
+S54_ROOT,deckWidth,155,"BMW pp. 5, 6, 12 casting photographs, approximate envelope",estimated
+S54_ROOT,headFrontX,-105,"BMW pp. 5, 6, 12 casting photographs, approximate envelope",estimated
+S54_ROOT,headRearX,520,"BMW pp. 5, 6, 12 casting photographs, approximate envelope",estimated
+S54_ROOT,headWidth,220,"BMW pp. 5, 6, 12 casting photographs, approximate envelope",estimated
+S54_ROOT,camY,60,"BMW p. 12 photograph projection, not a machined coordinate",estimated
+S54_ROOT,camAboveHeadFace,135,"BMW p. 12 photograph projection, not a machined coordinate",estimated
+BLK_block,"pump discharge centres ±Y, Z, bore radius","62.3,164.8,7.45",BMW training cooling diagram for circuit only. Joint face and core route estimated in model/interfaces.py,estimated
+S54_ROOT,deck to pan rail,277,Estimated assembly stack plus rear-seal photo ratio. Requires a bare block measurement,estimated
+HED_head,"cam axes relative to bore and block deck, ±Y and Z","60,135.65",BMW p. 12 projection plus catalogue gasket. Requires cam bridge and deck measurements,estimated
+ROT_pin,lateral offset,0,"Brief §8 zero-offset convention, measurement pending",estimated
+DATUM,deckGauge,9,"Construction guide only, model/datums.json",estimated
+DATUM,gaugeCorner,8,"Construction guide only, model/datums.json",estimated
+DATUM,gaugeBevel,0.7,"Construction guide only, model/datums.json",estimated
+DATUM,boreWall,0.7,"Construction guide only, model/datums.json",estimated
+DATUM,edgeBreak,0.6,"Construction guide only, model/datums.json",estimated
+DATUM,guideRod,4,"Construction guide only, model/datums.json",estimated
+DATUM,rodEye,3,"Construction guide only, model/datums.json",estimated
+DATUM,strokeMark,0.8,"Construction guide only, model/datums.json",estimated
+DATUM,pinLink,2.5,"Construction guide only, model/datums.json",estimated
+DATUM,axisR,1,"Construction guide only, model/datums.json",estimated
+DATUM,markerR,1.4,"Construction guide only, model/datums.json",estimated
+DATUM,camRingR,15,"Construction guide only, model/datums.json",estimated
+DATUM,ringWidth,2,"Construction guide only, model/datums.json",estimated
+DATUM,camMarker,1.5,"Construction guide only, model/datums.json",estimated
+DATUM,camShaftR,3,"Construction guide only, model/datums.json",estimated
+DATUM,boxStroke,0.55,"Construction guide only, model/datums.json",estimated
+BLK_deck_reference,pivot XYZ at cycle start,"0.0,0.0,217.0",Parametric mesh from BLK_deck_reference | Block envelope,estimated
+BLK_deck_reference,"local mesh bounds min XYZ, max XYZ","-55.0,-77.5,-9.0,520.0,77.5,0.0",Parametric mesh from BLK_deck_reference | Block envelope,estimated
+BLK_deck_reference,display extraction length,200.0,"Animation envelope, not BMW service clearance",estimated
+BLK_volume_reference,pivot XYZ at cycle start,"0.0,0.0,-60.0",Parametric mesh from BLK_volume_reference | Outer limits,estimated
+BLK_volume_reference,"local mesh bounds min XYZ, max XYZ","-55.55,-78.05,-0.55,520.55,78.05,277.55",Parametric mesh from BLK_volume_reference | Outer limits,estimated
+BLK_volume_reference,display extraction length,200.0,"Animation envelope, not BMW service clearance",estimated
+HED_volume_reference,pivot XYZ at cycle start,"0.0,0.0,217.65",Parametric mesh from HED_volume_reference | Outer limits,estimated
+HED_volume_reference,"local mesh bounds min XYZ, max XYZ","-105.55,-110.55,-0.55,520.55,110.55,146.55",Parametric mesh from HED_volume_reference | Outer limits,estimated
+HED_volume_reference,display extraction length,200.0,"Animation envelope, not BMW service clearance",estimated
+ROT_axis_crank,pivot XYZ at cycle start,"232.5,0.0,0.0",Parametric mesh from ROT_axis_crank | Crank axis,exact
+ROT_axis_crank,"local mesh bounds min XYZ, max XYZ","-287.5,-1.0,-1.0,287.5,1.0,1.0",Parametric mesh from ROT_axis_crank | Crank axis,estimated
+ROT_axis_crank,display extraction length,200.0,"Animation envelope, not BMW service clearance",estimated
+ROT_main_reference_m1,pivot XYZ at cycle start,"-45.5,0.0,0.0",Parametric mesh from ROT_main_reference_m1 | Main stations,estimated
+ROT_main_reference_m1,"local mesh bounds min XYZ, max XYZ","-10.0,-30.0,-30.0,10.0,30.0,30.0",Parametric mesh from ROT_main_reference_m1 | Main stations,estimated
+ROT_main_reference_m1,display extraction length,200.0,"Animation envelope, not BMW service clearance",estimated
+ROT_main_reference_m1,nominal diameter,60,Parametric mesh from ROT_main_reference_m1 | Main stations,estimated
+ROT_main_reference_m1,proposed X,-45.5,Parametric mesh from ROT_main_reference_m1 | Main stations,estimated
+ROT_main_reference_m2,pivot XYZ at cycle start,"45.5,0.0,0.0",Parametric mesh from ROT_main_reference_m2 | Main stations,estimated
+ROT_main_reference_m2,"local mesh bounds min XYZ, max XYZ","-10.0,-30.0,-30.0,10.0,30.0,30.0",Parametric mesh from ROT_main_reference_m2 | Main stations,estimated
+ROT_main_reference_m2,display extraction length,200.0,"Animation envelope, not BMW service clearance",estimated
+ROT_main_reference_m2,nominal diameter,60,Parametric mesh from ROT_main_reference_m2 | Main stations,estimated
+ROT_main_reference_m2,proposed X,45.5,Parametric mesh from ROT_main_reference_m2 | Main stations,estimated
+ROT_main_reference_m3,pivot XYZ at cycle start,"136.5,0.0,0.0",Parametric mesh from ROT_main_reference_m3 | Main stations,estimated
+ROT_main_reference_m3,"local mesh bounds min XYZ, max XYZ","-10.0,-30.0,-30.0,10.0,30.0,30.0",Parametric mesh from ROT_main_reference_m3 | Main stations,estimated
+ROT_main_reference_m3,display extraction length,200.0,"Animation envelope, not BMW service clearance",estimated
+ROT_main_reference_m3,nominal diameter,60,Parametric mesh from ROT_main_reference_m3 | Main stations,estimated
+ROT_main_reference_m3,proposed X,136.5,Parametric mesh from ROT_main_reference_m3 | Main stations,estimated
+ROT_main_reference_m4,pivot XYZ at cycle start,"227.5,0.0,0.0",Parametric mesh from ROT_main_reference_m4 | Main stations,estimated
+ROT_main_reference_m4,"local mesh bounds min XYZ, max XYZ","-10.0,-30.0,-30.0,10.0,30.0,30.0",Parametric mesh from ROT_main_reference_m4 | Main stations,estimated
+ROT_main_reference_m4,display extraction length,200.0,"Animation envelope, not BMW service clearance",estimated
+ROT_main_reference_m4,nominal diameter,60,Parametric mesh from ROT_main_reference_m4 | Main stations,estimated
+ROT_main_reference_m4,proposed X,227.5,Parametric mesh from ROT_main_reference_m4 | Main stations,estimated
+ROT_main_reference_m5,pivot XYZ at cycle start,"318.5,0.0,0.0",Parametric mesh from ROT_main_reference_m5 | Main stations,estimated
+ROT_main_reference_m5,"local mesh bounds min XYZ, max XYZ","-10.0,-30.0,-30.0,10.0,30.0,30.0",Parametric mesh from ROT_main_reference_m5 | Main stations,estimated
+ROT_main_reference_m5,display extraction length,200.0,"Animation envelope, not BMW service clearance",estimated
+ROT_main_reference_m5,nominal diameter,60,Parametric mesh from ROT_main_reference_m5 | Main stations,estimated
+ROT_main_reference_m5,proposed X,318.5,Parametric mesh from ROT_main_reference_m5 | Main stations,estimated
+ROT_main_reference_m6,pivot XYZ at cycle start,"409.5,0.0,0.0",Parametric mesh from ROT_main_reference_m6 | Main stations,estimated
+ROT_main_reference_m6,"local mesh bounds min XYZ, max XYZ","-12.47,-30.0,-30.0,12.47,30.0,30.0",Parametric mesh from ROT_main_reference_m6 | Main stations,estimated
+ROT_main_reference_m6,display extraction length,200.0,"Animation envelope, not BMW service clearance",estimated
+ROT_main_reference_m6,nominal diameter,60,Parametric mesh from ROT_main_reference_m6 | Main stations,estimated
+ROT_main_reference_m6,proposed X,409.5,Parametric mesh from ROT_main_reference_m6 | Main stations,estimated
+ROT_main_reference_m7,pivot XYZ at cycle start,"500.5,0.0,0.0",Parametric mesh from ROT_main_reference_m7 | Main stations,estimated
+ROT_main_reference_m7,"local mesh bounds min XYZ, max XYZ","-10.0,-30.0,-30.0,10.0,30.0,30.0",Parametric mesh from ROT_main_reference_m7 | Main stations,estimated
+ROT_main_reference_m7,display extraction length,200.0,"Animation envelope, not BMW service clearance",estimated
+ROT_main_reference_m7,nominal diameter,60,Parametric mesh from ROT_main_reference_m7 | Main stations,estimated
+ROT_main_reference_m7,proposed X,500.5,Parametric mesh from ROT_main_reference_m7 | Main stations,estimated
+HED_axis_intake,pivot XYZ at cycle start,"227.5,-60.0,352.65",Parametric mesh from HED_axis_intake | Provisional cams,estimated
+HED_axis_intake,"local mesh bounds min XYZ, max XYZ","-274.5,-15.0,-15.0,274.5,15.0,15.0",Parametric mesh from HED_axis_intake | Provisional cams,estimated
+HED_axis_intake,display extraction length,200.0,"Animation envelope, not BMW service clearance",estimated
+HED_axis_exhaust,pivot XYZ at cycle start,"227.5,60.0,352.65",Parametric mesh from HED_axis_exhaust | Provisional cams,estimated
+HED_axis_exhaust,"local mesh bounds min XYZ, max XYZ","-274.5,-15.0,-15.0,274.5,15.0,15.0",Parametric mesh from HED_axis_exhaust | Provisional cams,estimated
+HED_axis_exhaust,display extraction length,200.0,"Animation envelope, not BMW service clearance",estimated
+BLK_bore_c1,pivot XYZ at cycle start,"0.0,0.0,143.745",Parametric mesh from BLK_bore | Cylinder axes,estimated
+BLK_bore_c1,"local mesh bounds min XYZ, max XYZ","-44.2,-44.2,-73.255,44.2,44.2,73.255",Parametric mesh from BLK_bore | Cylinder axes,estimated
+BLK_bore_c1,display extraction length,200.0,"Animation envelope, not BMW service clearance",estimated
+BLK_bore_c1,bore,87,Parametric mesh from BLK_bore | Cylinder axes,estimated
+BLK_bore_c1,pitch,91,Parametric mesh from BLK_bore | Cylinder axes,estimated
+BLK_axis_c1,pivot XYZ at cycle start,"0.0,0.0,108.5",Parametric mesh from BLK_axis | Cylinder axes,exact
+BLK_axis_c1,"local mesh bounds min XYZ, max XYZ","-1.0,-1.0,-108.5,1.0,1.0,108.5",Parametric mesh from BLK_axis | Cylinder axes,estimated
+BLK_axis_c1,display extraction length,200.0,"Animation envelope, not BMW service clearance",estimated
+ROT_journal_c1,pivot XYZ at cycle start,"0.0,-0.0,45.5",Parametric mesh from ROT_crankpin | Pin centres,estimated
+ROT_journal_c1,"local mesh bounds min XYZ, max XYZ","-8.0,-24.5,-24.5,8.0,24.5,24.5",Parametric mesh from ROT_crankpin | Pin centres,estimated
+ROT_journal_c1,display extraction length,200.0,"Animation envelope, not BMW service clearance",estimated
+ROT_journal_c1,nominal diameter,49,Parametric mesh from ROT_crankpin | Pin centres,estimated
+ROT_wrist_c1,pivot XYZ at cycle start,"0.0,0.0,184.5",Parametric mesh from ROT_wrist | Pin centres,estimated
+ROT_wrist_c1,"local mesh bounds min XYZ, max XYZ","-28.5,-10.5,-10.5,28.5,10.5,10.5",Parametric mesh from ROT_wrist | Pin centres,estimated
+ROT_wrist_c1,display extraction length,200.0,"Animation envelope, not BMW service clearance",estimated
+ROT_wrist_c1,diameter,21,Parametric mesh from ROT_wrist | Pin centres,estimated
+ROT_pinlink_c1,pivot XYZ at cycle start,"0.0,-0.0,45.5",Parametric mesh from ROT_pinlink | Pin centres,exact
+ROT_pinlink_c1,"local mesh bounds min XYZ, max XYZ","-4.0,-4.0,0.0,4.0,4.0,139.0",Parametric mesh from ROT_pinlink | Pin centres,estimated
+ROT_pinlink_c1,display extraction length,200.0,"Animation envelope, not BMW service clearance",estimated
+ROT_pinlink_c1,centre to centre,139,Parametric mesh from ROT_pinlink | Pin centres,exact
+ROT_throw_c1,pivot XYZ at cycle start,"0.0,0.0,0.0",Parametric mesh from ROT_throw | Pin centres,exact
+ROT_throw_c1,"local mesh bounds min XYZ, max XYZ","-2.5,-2.5,0.0,2.5,2.5,45.5",Parametric mesh from ROT_throw | Pin centres,estimated
+ROT_throw_c1,display extraction length,200.0,"Animation envelope, not BMW service clearance",estimated
+ROT_piston_limit_c1,pivot XYZ at cycle start,"0.0,0.0,214.69",Parametric mesh from ROT_piston_limit | Piston crowns,estimated
+ROT_piston_limit_c1,"local mesh bounds min XYZ, max XYZ","-43.4825,-43.4825,-2.0,43.4825,43.4825,2.0",Parametric mesh from ROT_piston_limit | Piston crowns,estimated
+ROT_piston_limit_c1,display extraction length,200.0,"Animation envelope, not BMW service clearance",estimated
+BLK_bore_c2,pivot XYZ at cycle start,"91.0,0.0,143.745",Parametric mesh from BLK_bore | Cylinder axes,estimated
+BLK_bore_c2,"local mesh bounds min XYZ, max XYZ","-44.2,-44.2,-73.255,44.2,44.2,73.255",Parametric mesh from BLK_bore | Cylinder axes,estimated
+BLK_bore_c2,display extraction length,200.0,"Animation envelope, not BMW service clearance",estimated
+BLK_bore_c2,bore,87,Parametric mesh from BLK_bore | Cylinder axes,estimated
+BLK_bore_c2,pitch,91,Parametric mesh from BLK_bore | Cylinder axes,estimated
+BLK_axis_c2,pivot XYZ at cycle start,"91.0,0.0,108.5",Parametric mesh from BLK_axis | Cylinder axes,exact
+BLK_axis_c2,"local mesh bounds min XYZ, max XYZ","-1.0,-1.0,-108.5,1.0,1.0,108.5",Parametric mesh from BLK_axis | Cylinder axes,estimated
+BLK_axis_c2,display extraction length,200.0,"Animation envelope, not BMW service clearance",estimated
+ROT_journal_c2,pivot XYZ at cycle start,"91.0,39.404156,-22.75",Parametric mesh from ROT_crankpin | Pin centres,estimated
+ROT_journal_c2,"local mesh bounds min XYZ, max XYZ","-8.0,-24.5,-24.5,8.0,24.5,24.5",Parametric mesh from ROT_crankpin | Pin centres,estimated
+ROT_journal_c2,display extraction length,200.0,"Animation envelope, not BMW service clearance",estimated
+ROT_journal_c2,nominal diameter,49,Parametric mesh from ROT_crankpin | Pin centres,estimated
+ROT_wrist_c2,pivot XYZ at cycle start,"91.0,0.0,110.547834",Parametric mesh from ROT_wrist | Pin centres,estimated
+ROT_wrist_c2,"local mesh bounds min XYZ, max XYZ","-28.5,-10.5,-10.5,28.5,10.5,10.5",Parametric mesh from ROT_wrist | Pin centres,estimated
+ROT_wrist_c2,display extraction length,200.0,"Animation envelope, not BMW service clearance",estimated
+ROT_wrist_c2,diameter,21,Parametric mesh from ROT_wrist | Pin centres,estimated
+ROT_pinlink_c2,pivot XYZ at cycle start,"91.0,39.404156,-22.75",Parametric mesh from ROT_pinlink | Pin centres,exact
+ROT_pinlink_c2,"local mesh bounds min XYZ, max XYZ","-4.0,-43.240065,-1.133933,4.0,3.835909,134.431766",Parametric mesh from ROT_pinlink | Pin centres,estimated
+ROT_pinlink_c2,display extraction length,200.0,"Animation envelope, not BMW service clearance",estimated
+ROT_pinlink_c2,centre to centre,139,Parametric mesh from ROT_pinlink | Pin centres,exact
+ROT_throw_c2,pivot XYZ at cycle start,"91.0,0.0,0.0",Parametric mesh from ROT_throw | Pin centres,exact
+ROT_throw_c2,"local mesh bounds min XYZ, max XYZ","-2.5,-1.25,-24.915064,2.5,40.654156,2.165064",Parametric mesh from ROT_throw | Pin centres,estimated
+ROT_throw_c2,display extraction length,200.0,"Animation envelope, not BMW service clearance",estimated
+ROT_piston_limit_c2,pivot XYZ at cycle start,"91.0,0.0,140.737834",Parametric mesh from ROT_piston_limit | Piston crowns,estimated
+ROT_piston_limit_c2,"local mesh bounds min XYZ, max XYZ","-43.4825,-43.4825,-2.0,43.4825,43.4825,2.0",Parametric mesh from ROT_piston_limit | Piston crowns,estimated
+ROT_piston_limit_c2,display extraction length,200.0,"Animation envelope, not BMW service clearance",estimated
+BLK_bore_c3,pivot XYZ at cycle start,"182.0,0.0,143.745",Parametric mesh from BLK_bore | Cylinder axes,estimated
+BLK_bore_c3,"local mesh bounds min XYZ, max XYZ","-44.2,-44.2,-73.255,44.2,44.2,73.255",Parametric mesh from BLK_bore | Cylinder axes,estimated
+BLK_bore_c3,display extraction length,200.0,"Animation envelope, not BMW service clearance",estimated
+BLK_bore_c3,bore,87,Parametric mesh from BLK_bore | Cylinder axes,estimated
+BLK_bore_c3,pitch,91,Parametric mesh from BLK_bore | Cylinder axes,estimated
+BLK_axis_c3,pivot XYZ at cycle start,"182.0,0.0,108.5",Parametric mesh from BLK_axis | Cylinder axes,exact
+BLK_axis_c3,"local mesh bounds min XYZ, max XYZ","-1.0,-1.0,-108.5,1.0,1.0,108.5",Parametric mesh from BLK_axis | Cylinder axes,estimated
+BLK_axis_c3,display extraction length,200.0,"Animation envelope, not BMW service clearance",estimated
+ROT_journal_c3,pivot XYZ at cycle start,"182.0,-39.404156,-22.75",Parametric mesh from ROT_crankpin | Pin centres,estimated
+ROT_journal_c3,"local mesh bounds min XYZ, max XYZ","-8.0,-24.5,-24.5,8.0,24.5,24.5",Parametric mesh from ROT_crankpin | Pin centres,estimated
+ROT_journal_c3,display extraction length,200.0,"Animation envelope, not BMW service clearance",estimated
+ROT_journal_c3,nominal diameter,49,Parametric mesh from ROT_crankpin | Pin centres,estimated
+ROT_wrist_c3,pivot XYZ at cycle start,"182.0,0.0,110.547834",Parametric mesh from ROT_wrist | Pin centres,estimated
+ROT_wrist_c3,"local mesh bounds min XYZ, max XYZ","-28.5,-10.5,-10.5,28.5,10.5,10.5",Parametric mesh from ROT_wrist | Pin centres,estimated
+ROT_wrist_c3,display extraction length,200.0,"Animation envelope, not BMW service clearance",estimated
+ROT_wrist_c3,diameter,21,Parametric mesh from ROT_wrist | Pin centres,estimated
+ROT_pinlink_c3,pivot XYZ at cycle start,"182.0,-39.404156,-22.75",Parametric mesh from ROT_pinlink | Pin centres,exact
+ROT_pinlink_c3,"local mesh bounds min XYZ, max XYZ","-4.0,-3.835909,-1.133933,4.0,43.240065,134.431766",Parametric mesh from ROT_pinlink | Pin centres,estimated
+ROT_pinlink_c3,display extraction length,200.0,"Animation envelope, not BMW service clearance",estimated
+ROT_pinlink_c3,centre to centre,139,Parametric mesh from ROT_pinlink | Pin centres,exact
+ROT_throw_c3,pivot XYZ at cycle start,"182.0,0.0,0.0",Parametric mesh from ROT_throw | Pin centres,exact
+ROT_throw_c3,"local mesh bounds min XYZ, max XYZ","-2.5,-40.654156,-24.915064,2.5,1.25,2.165064",Parametric mesh from ROT_throw | Pin centres,estimated
+ROT_throw_c3,display extraction length,200.0,"Animation envelope, not BMW service clearance",estimated
+ROT_piston_limit_c3,pivot XYZ at cycle start,"182.0,0.0,140.737834",Parametric mesh from ROT_piston_limit | Piston crowns,estimated
+ROT_piston_limit_c3,"local mesh bounds min XYZ, max XYZ","-43.4825,-43.4825,-2.0,43.4825,43.4825,2.0",Parametric mesh from ROT_piston_limit | Piston crowns,estimated
+ROT_piston_limit_c3,display extraction length,200.0,"Animation envelope, not BMW service clearance",estimated
+BLK_bore_c4,pivot XYZ at cycle start,"273.0,0.0,143.745",Parametric mesh from BLK_bore | Cylinder axes,estimated
+BLK_bore_c4,"local mesh bounds min XYZ, max XYZ","-44.2,-44.2,-73.255,44.2,44.2,73.255",Parametric mesh from BLK_bore | Cylinder axes,estimated
+BLK_bore_c4,display extraction length,200.0,"Animation envelope, not BMW service clearance",estimated
+BLK_bore_c4,bore,87,Parametric mesh from BLK_bore | Cylinder axes,estimated
+BLK_bore_c4,pitch,91,Parametric mesh from BLK_bore | Cylinder axes,estimated
+BLK_axis_c4,pivot XYZ at cycle start,"273.0,0.0,108.5",Parametric mesh from BLK_axis | Cylinder axes,exact
+BLK_axis_c4,"local mesh bounds min XYZ, max XYZ","-1.0,-1.0,-108.5,1.0,1.0,108.5",Parametric mesh from BLK_axis | Cylinder axes,estimated
+BLK_axis_c4,display extraction length,200.0,"Animation envelope, not BMW service clearance",estimated
+ROT_journal_c4,pivot XYZ at cycle start,"273.0,-39.404156,-22.75",Parametric mesh from ROT_crankpin | Pin centres,estimated
+ROT_journal_c4,"local mesh bounds min XYZ, max XYZ","-8.0,-24.5,-24.5,8.0,24.5,24.5",Parametric mesh from ROT_crankpin | Pin centres,estimated
+ROT_journal_c4,display extraction length,200.0,"Animation envelope, not BMW service clearance",estimated
+ROT_journal_c4,nominal diameter,49,Parametric mesh from ROT_crankpin | Pin centres,estimated
+ROT_wrist_c4,pivot XYZ at cycle start,"273.0,0.0,110.547834",Parametric mesh from ROT_wrist | Pin centres,estimated
+ROT_wrist_c4,"local mesh bounds min XYZ, max XYZ","-28.5,-10.5,-10.5,28.5,10.5,10.5",Parametric mesh from ROT_wrist | Pin centres,estimated
+ROT_wrist_c4,display extraction length,200.0,"Animation envelope, not BMW service clearance",estimated
+ROT_wrist_c4,diameter,21,Parametric mesh from ROT_wrist | Pin centres,estimated
+ROT_pinlink_c4,pivot XYZ at cycle start,"273.0,-39.404156,-22.75",Parametric mesh from ROT_pinlink | Pin centres,exact
+ROT_pinlink_c4,"local mesh bounds min XYZ, max XYZ","-4.0,-3.835909,-1.133933,4.0,43.240065,134.431766",Parametric mesh from ROT_pinlink | Pin centres,estimated
+ROT_pinlink_c4,display extraction length,200.0,"Animation envelope, not BMW service clearance",estimated
+ROT_pinlink_c4,centre to centre,139,Parametric mesh from ROT_pinlink | Pin centres,exact
+ROT_throw_c4,pivot XYZ at cycle start,"273.0,0.0,0.0",Parametric mesh from ROT_throw | Pin centres,exact
+ROT_throw_c4,"local mesh bounds min XYZ, max XYZ","-2.5,-40.654156,-24.915064,2.5,1.25,2.165064",Parametric mesh from ROT_throw | Pin centres,estimated
+ROT_throw_c4,display extraction length,200.0,"Animation envelope, not BMW service clearance",estimated
+ROT_piston_limit_c4,pivot XYZ at cycle start,"273.0,0.0,140.737834",Parametric mesh from ROT_piston_limit | Piston crowns,estimated
+ROT_piston_limit_c4,"local mesh bounds min XYZ, max XYZ","-43.4825,-43.4825,-2.0,43.4825,43.4825,2.0",Parametric mesh from ROT_piston_limit | Piston crowns,estimated
+ROT_piston_limit_c4,display extraction length,200.0,"Animation envelope, not BMW service clearance",estimated
+BLK_bore_c5,pivot XYZ at cycle start,"364.0,0.0,143.745",Parametric mesh from BLK_bore | Cylinder axes,estimated
+BLK_bore_c5,"local mesh bounds min XYZ, max XYZ","-44.2,-44.2,-73.255,44.2,44.2,73.255",Parametric mesh from BLK_bore | Cylinder axes,estimated
+BLK_bore_c5,display extraction length,200.0,"Animation envelope, not BMW service clearance",estimated
+BLK_bore_c5,bore,87,Parametric mesh from BLK_bore | Cylinder axes,estimated
+BLK_bore_c5,pitch,91,Parametric mesh from BLK_bore | Cylinder axes,estimated
+BLK_axis_c5,pivot XYZ at cycle start,"364.0,0.0,108.5",Parametric mesh from BLK_axis | Cylinder axes,exact
+BLK_axis_c5,"local mesh bounds min XYZ, max XYZ","-1.0,-1.0,-108.5,1.0,1.0,108.5",Parametric mesh from BLK_axis | Cylinder axes,estimated
+BLK_axis_c5,display extraction length,200.0,"Animation envelope, not BMW service clearance",estimated
+ROT_journal_c5,pivot XYZ at cycle start,"364.0,39.404156,-22.75",Parametric mesh from ROT_crankpin | Pin centres,estimated
+ROT_journal_c5,"local mesh bounds min XYZ, max XYZ","-8.0,-24.5,-24.5,8.0,24.5,24.5",Parametric mesh from ROT_crankpin | Pin centres,estimated
+ROT_journal_c5,display extraction length,200.0,"Animation envelope, not BMW service clearance",estimated
+ROT_journal_c5,nominal diameter,49,Parametric mesh from ROT_crankpin | Pin centres,estimated
+ROT_wrist_c5,pivot XYZ at cycle start,"364.0,0.0,110.547834",Parametric mesh from ROT_wrist | Pin centres,estimated
+ROT_wrist_c5,"local mesh bounds min XYZ, max XYZ","-28.5,-10.5,-10.5,28.5,10.5,10.5",Parametric mesh from ROT_wrist | Pin centres,estimated
+ROT_wrist_c5,display extraction length,200.0,"Animation envelope, not BMW service clearance",estimated
+ROT_wrist_c5,diameter,21,Parametric mesh from ROT_wrist | Pin centres,estimated
+ROT_pinlink_c5,pivot XYZ at cycle start,"364.0,39.404156,-22.75",Parametric mesh from ROT_pinlink | Pin centres,exact
+ROT_pinlink_c5,"local mesh bounds min XYZ, max XYZ","-4.0,-43.240065,-1.133933,4.0,3.835909,134.431766",Parametric mesh from ROT_pinlink | Pin centres,estimated
+ROT_pinlink_c5,display extraction length,200.0,"Animation envelope, not BMW service clearance",estimated
+ROT_pinlink_c5,centre to centre,139,Parametric mesh from ROT_pinlink | Pin centres,exact
+ROT_throw_c5,pivot XYZ at cycle start,"364.0,0.0,0.0",Parametric mesh from ROT_throw | Pin centres,exact
+ROT_throw_c5,"local mesh bounds min XYZ, max XYZ","-2.5,-1.25,-24.915064,2.5,40.654156,2.165064",Parametric mesh from ROT_throw | Pin centres,estimated
+ROT_throw_c5,display extraction length,200.0,"Animation envelope, not BMW service clearance",estimated
+ROT_piston_limit_c5,pivot XYZ at cycle start,"364.0,0.0,140.737834",Parametric mesh from ROT_piston_limit | Piston crowns,estimated
+ROT_piston_limit_c5,"local mesh bounds min XYZ, max XYZ","-43.4825,-43.4825,-2.0,43.4825,43.4825,2.0",Parametric mesh from ROT_piston_limit | Piston crowns,estimated
+ROT_piston_limit_c5,display extraction length,200.0,"Animation envelope, not BMW service clearance",estimated
+BLK_bore_c6,pivot XYZ at cycle start,"455.0,0.0,143.745",Parametric mesh from BLK_bore | Cylinder axes,estimated
+BLK_bore_c6,"local mesh bounds min XYZ, max XYZ","-44.2,-44.2,-73.255,44.2,44.2,73.255",Parametric mesh from BLK_bore | Cylinder axes,estimated
+BLK_bore_c6,display extraction length,200.0,"Animation envelope, not BMW service clearance",estimated
+BLK_bore_c6,bore,87,Parametric mesh from BLK_bore | Cylinder axes,estimated
+BLK_bore_c6,pitch,91,Parametric mesh from BLK_bore | Cylinder axes,estimated
+BLK_axis_c6,pivot XYZ at cycle start,"455.0,0.0,108.5",Parametric mesh from BLK_axis | Cylinder axes,exact
+BLK_axis_c6,"local mesh bounds min XYZ, max XYZ","-1.0,-1.0,-108.5,1.0,1.0,108.5",Parametric mesh from BLK_axis | Cylinder axes,estimated
+BLK_axis_c6,display extraction length,200.0,"Animation envelope, not BMW service clearance",estimated
+ROT_journal_c6,pivot XYZ at cycle start,"455.0,-0.0,45.5",Parametric mesh from ROT_crankpin | Pin centres,estimated
+ROT_journal_c6,"local mesh bounds min XYZ, max XYZ","-8.0,-24.5,-24.5,8.0,24.5,24.5",Parametric mesh from ROT_crankpin | Pin centres,estimated
+ROT_journal_c6,display extraction length,200.0,"Animation envelope, not BMW service clearance",estimated
+ROT_journal_c6,nominal diameter,49,Parametric mesh from ROT_crankpin | Pin centres,estimated
+ROT_wrist_c6,pivot XYZ at cycle start,"455.0,0.0,184.5",Parametric mesh from ROT_wrist | Pin centres,estimated
+ROT_wrist_c6,"local mesh bounds min XYZ, max XYZ","-28.5,-10.5,-10.5,28.5,10.5,10.5",Parametric mesh from ROT_wrist | Pin centres,estimated
+ROT_wrist_c6,display extraction length,200.0,"Animation envelope, not BMW service clearance",estimated
+ROT_wrist_c6,diameter,21,Parametric mesh from ROT_wrist | Pin centres,estimated
+ROT_pinlink_c6,pivot XYZ at cycle start,"455.0,-0.0,45.5",Parametric mesh from ROT_pinlink | Pin centres,exact
+ROT_pinlink_c6,"local mesh bounds min XYZ, max XYZ","-4.0,-4.0,0.0,4.0,4.0,139.0",Parametric mesh from ROT_pinlink | Pin centres,estimated
+ROT_pinlink_c6,display extraction length,200.0,"Animation envelope, not BMW service clearance",estimated
+ROT_pinlink_c6,centre to centre,139,Parametric mesh from ROT_pinlink | Pin centres,exact
+ROT_throw_c6,pivot XYZ at cycle start,"455.0,0.0,0.0",Parametric mesh from ROT_throw | Pin centres,exact
+ROT_throw_c6,"local mesh bounds min XYZ, max XYZ","-2.5,-2.5,0.0,2.5,2.5,45.5",Parametric mesh from ROT_throw | Pin centres,estimated
+ROT_throw_c6,display extraction length,200.0,"Animation envelope, not BMW service clearance",estimated
+ROT_piston_limit_c6,pivot XYZ at cycle start,"455.0,0.0,214.69",Parametric mesh from ROT_piston_limit | Piston crowns,estimated
+ROT_piston_limit_c6,"local mesh bounds min XYZ, max XYZ","-43.4825,-43.4825,-2.0,43.4825,43.4825,2.0",Parametric mesh from ROT_piston_limit | Piston crowns,estimated
+ROT_piston_limit_c6,display extraction length,200.0,"Animation envelope, not BMW service clearance",estimated
+S54_ROOT,"clock_points | bolt circle radius, count, start°","15.8,4,45",model/interfaces.py:37 <module> — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+S54_ROOT,"clock_points | bolt circle radius, count, start°","36.0,8,22.5",model/interfaces.py:38 <module> — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"cyl | radius, length, position, axis, segments, end radius","43.5,25,[0,0,217],{""n"":96}",model/skeleton.py:11 <genexpr> — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"cyl | radius, length, position, axis, segments, end radius","43.5,25,[182,0,217],{""n"":96}",model/skeleton.py:11 <genexpr> — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"cyl | radius, length, position, axis, segments, end radius","43.5,25,[273,0,217],{""n"":96}",model/skeleton.py:11 <genexpr> — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"cyl | radius, length, position, axis, segments, end radius","43.5,25,[364,0,217],{""n"":96}",model/skeleton.py:11 <genexpr> — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"cyl | radius, length, position, axis, segments, end radius","43.5,25,[455,0,217],{""n"":96}",model/skeleton.py:11 <genexpr> — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"cyl | radius, length, position, axis, segments, end radius","43.5,25,[91,0,217],{""n"":96}",model/skeleton.py:11 <genexpr> — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"box | XYZ size, position, corner, axis, edge","575,155,9],[232.5,0,212.5],{""r"":8,""bevel"":0.7}",model/skeleton.py:9 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"cyl | radius, length, position, axis, segments, end radius","0.55,575,[232.5,-77.5,-60],""x"",8",model/skeleton.py:18 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"cyl | radius, length, position, axis, segments, end radius","0.55,575,[232.5,-77.5,217],""x"",8",model/skeleton.py:18 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"cyl | radius, length, position, axis, segments, end radius","0.55,575,[232.5,77.5,-60],""x"",8",model/skeleton.py:18 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"cyl | radius, length, position, axis, segments, end radius","0.55,575,[232.5,77.5,217],""x"",8",model/skeleton.py:18 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"cyl | radius, length, position, axis, segments, end radius","0.55,625,[207.5,-110.0,217.65],""x"",8",model/skeleton.py:18 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"cyl | radius, length, position, axis, segments, end radius","0.55,625,[207.5,-110.0,363.65],""x"",8",model/skeleton.py:18 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"cyl | radius, length, position, axis, segments, end radius","0.55,625,[207.5,110.0,217.65],""x"",8",model/skeleton.py:18 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"cyl | radius, length, position, axis, segments, end radius","0.55,625,[207.5,110.0,363.65],""x"",8",model/skeleton.py:18 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"cyl | radius, length, position, axis, segments, end radius","0.55,155,[-55,0,-60],""y"",8",model/skeleton.py:20 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"cyl | radius, length, position, axis, segments, end radius","0.55,155,[-55,0,217],""y"",8",model/skeleton.py:20 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"cyl | radius, length, position, axis, segments, end radius","0.55,155,[520,0,-60],""y"",8",model/skeleton.py:20 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"cyl | radius, length, position, axis, segments, end radius","0.55,155,[520,0,217],""y"",8",model/skeleton.py:20 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"cyl | radius, length, position, axis, segments, end radius","0.55,220,[-105,0,217.65],""y"",8",model/skeleton.py:20 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"cyl | radius, length, position, axis, segments, end radius","0.55,220,[-105,0,363.65],""y"",8",model/skeleton.py:20 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"cyl | radius, length, position, axis, segments, end radius","0.55,220,[520,0,217.65],""y"",8",model/skeleton.py:20 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"cyl | radius, length, position, axis, segments, end radius","0.55,220,[520,0,363.65],""y"",8",model/skeleton.py:20 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"cyl | radius, length, position, axis, segments, end radius","0.55,146.0,[-105,-110.0,290.65],{""n"":8}",model/skeleton.py:23 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"cyl | radius, length, position, axis, segments, end radius","0.55,146.0,[-105,110.0,290.65],{""n"":8}",model/skeleton.py:23 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"cyl | radius, length, position, axis, segments, end radius","0.55,146.0,[520,-110.0,290.65],{""n"":8}",model/skeleton.py:23 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"cyl | radius, length, position, axis, segments, end radius","0.55,146.0,[520,110.0,290.65],{""n"":8}",model/skeleton.py:23 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"cyl | radius, length, position, axis, segments, end radius","0.55,277,[-55,-77.5,78.5],{""n"":8}",model/skeleton.py:23 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"cyl | radius, length, position, axis, segments, end radius","0.55,277,[-55,77.5,78.5],{""n"":8}",model/skeleton.py:23 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"cyl | radius, length, position, axis, segments, end radius","0.55,277,[520,-77.5,78.5],{""n"":8}",model/skeleton.py:23 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"cyl | radius, length, position, axis, segments, end radius","0.55,277,[520,77.5,78.5],{""n"":8}",model/skeleton.py:23 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"cyl | radius, length, position, axis, segments, end radius","1,575,{""axis"":""x""}",model/skeleton.py:26 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"disc | radius, width, position, axis, break, hole radius, segments","30.0,20,{""axis"":""x"",""bevel"":0.6}",model/skeleton.py:32 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"disc | radius, width, position, axis, break, hole radius, segments","30.0,24.94,{""axis"":""x"",""bevel"":0.6}",model/skeleton.py:32 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"cyl | radius, length, position, axis, segments, end radius","3,546.0,{""axis"":""x""}",model/skeleton.py:37 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"ring | outer radius, bore radius, width, position, axis, segments, sweep°, start°","15,13.5,2,[-182.0,0,0],""x""",model/skeleton.py:39 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"ring | outer radius, bore radius, width, position, axis, segments, sweep°, start°","15,13.5,2,[-273.0,0,0],""x""",model/skeleton.py:39 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"ring | outer radius, bore radius, width, position, axis, segments, sweep°, start°","15,13.5,2,[-91.0,0,0],""x""",model/skeleton.py:39 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"ring | outer radius, bore radius, width, position, axis, segments, sweep°, start°","15,13.5,2,[0.0,0,0],""x""",model/skeleton.py:39 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"ring | outer radius, bore radius, width, position, axis, segments, sweep°, start°","15,13.5,2,[182.0,0,0],""x""",model/skeleton.py:39 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"ring | outer radius, bore radius, width, position, axis, segments, sweep°, start°","15,13.5,2,[273.0,0,0],""x""",model/skeleton.py:39 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"ring | outer radius, bore radius, width, position, axis, segments, sweep°, start°","15,13.5,2,[91.0,0,0],""x""",model/skeleton.py:39 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"cyl | radius, length, position, axis, segments, end radius","1.5,30,[-182.0,0,0],""z"",8",model/skeleton.py:40 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"cyl | radius, length, position, axis, segments, end radius","1.5,30,[-273.0,0,0],""z"",8",model/skeleton.py:40 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"cyl | radius, length, position, axis, segments, end radius","1.5,30,[-91.0,0,0],""z"",8",model/skeleton.py:40 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"cyl | radius, length, position, axis, segments, end radius","1.5,30,[0.0,0,0],""z"",8",model/skeleton.py:40 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"cyl | radius, length, position, axis, segments, end radius","1.5,30,[182.0,0,0],""z"",8",model/skeleton.py:40 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"cyl | radius, length, position, axis, segments, end radius","1.5,30,[273.0,0,0],""z"",8",model/skeleton.py:40 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"cyl | radius, length, position, axis, segments, end radius","1.5,30,[91.0,0,0],""z"",8",model/skeleton.py:40 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"ring | outer radius, bore radius, width, position, axis, segments, sweep°, start°","44.2,43.5,146.51,{""n"":96}",model/skeleton.py:43 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"cyl | radius, length, position, axis, segments, end radius","1,217",model/skeleton.py:48 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"disc | radius, width, position, axis, break, hole radius, segments","24.5,16,{""axis"":""x""}",model/skeleton.py:50 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"disc | radius, width, position, axis, break, hole radius, segments","10.5,57,{""axis"":""x""}",model/skeleton.py:52 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"segment | start, end, radius, segments, bore radius","0,-0.0,45.5],[0,0,184.5],4",model/skeleton.py:54 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"segment | start, end, radius, segments, bore radius","182,-39.404156,-22.75],[182,0,110.547834],4",model/skeleton.py:54 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"segment | start, end, radius, segments, bore radius","273,-39.404156,-22.75],[273,0,110.547834],4",model/skeleton.py:54 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"segment | start, end, radius, segments, bore radius","364,39.404156,-22.75],[364,0,110.547834],4",model/skeleton.py:54 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"segment | start, end, radius, segments, bore radius","455,-0.0,45.5],[455,0,184.5],4",model/skeleton.py:54 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"segment | start, end, radius, segments, bore radius","91,39.404156,-22.75],[91,0,110.547834],4",model/skeleton.py:54 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"segment | start, end, radius, segments, bore radius","0,0,0],[0,-0.0,45.5],2.5",model/skeleton.py:57 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"segment | start, end, radius, segments, bore radius","182,0,0],[182,-39.404156,-22.75],2.5",model/skeleton.py:57 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"segment | start, end, radius, segments, bore radius","273,0,0],[273,-39.404156,-22.75],2.5",model/skeleton.py:57 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"segment | start, end, radius, segments, bore radius","364,0,0],[364,39.404156,-22.75],2.5",model/skeleton.py:57 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"segment | start, end, radius, segments, bore radius","455,0,0],[455,-0.0,45.5],2.5",model/skeleton.py:57 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"segment | start, end, radius, segments, bore radius","91,0,0],[91,39.404156,-22.75],2.5",model/skeleton.py:57 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated
+DATUM,"ring | outer radius, bore radius, width, position, axis, segments, sweep°, start°","43.4825,42.4825,4,{""n"":96}",model/skeleton.py:59 construct — recipe or cutter. See tagged nominal rows for controlled sizes,estimated

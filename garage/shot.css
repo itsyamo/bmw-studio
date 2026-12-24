@@ -1,0 +1,284 @@
+[data-view=shoot] #canvasArea{background:#050607}
+#shoot{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:clamp(16px,2.5vh,32px) clamp(16px,2vw,42px);overflow:hidden;isolation:isolate;--glass:rgba(22,25,29,.93)}
+#shoot :is(.shot-tabs,.shot-tools,.shot-deck,#reveal,#producing,#matte){pointer-events:auto}
+#shoot .shot-top{display:flex;justify-content:space-between;align-items:center;width:100%;z-index:2}
+#shoot :is(.shot-tabs,.shot-tools,.shot-deck,#reveal,#producing>div){background:var(--glass);border:1px solid #ffffff24;box-shadow:0 4px 20px #0003;backdrop-filter:blur(16px);border-radius:13px}
+#shoot :is(.shot-tabs,.shot-tools){display:flex;gap:2px;padding:4px}
+#shoot :is(.shot-tabs,.shot-tools) button{height:35px;font-size:12.5px;gap:8px;border-radius:9px;color:#c8cbd1}
+#shoot .shot-tabs button{padding:0 15px}
+#shoot button[aria-pressed=true],#shoot button[aria-expanded=true]{background:#3d434e;color:white}
+#shoot button:not(:disabled):hover{background:#343b45;color:white}
+#shoot svg{width:17px;height:17px}
+#matte{position:absolute;cursor:grab;touch-action:none;z-index:1}
+#matte:active{cursor:grabbing}
+#shoot.show-grid #matte{background-image:linear-gradient(90deg,transparent calc(33.333% - .5px),#fffb 33.333%,transparent calc(33.333% + .5px),transparent calc(66.666% - .5px),#fffb 66.666%,transparent calc(66.666% + .5px)),linear-gradient(0deg,transparent calc(33.333% - .5px),#fffb 33.333%,transparent calc(33.333% + .5px),transparent calc(66.666% - .5px),#fffb 66.666%,transparent calc(66.666% + .5px))}
+#shoot .shot-deck{width:min(760px,100%);z-index:2;padding:10px 16px 14px;max-height:65%;overflow:auto;scrollbar-width:thin}
+#shoot :is(.shot-timeline,.shot-main,.shot-save){display:flex;align-items:center;gap:15px}
+#shoot .shot-main{padding-top:4px}
+#shoot .shot-save{margin-left:auto;gap:8px}
+#shoot .shot-timeline{gap:12px;padding-bottom:8px;margin-bottom:6px;border-bottom:1px solid #ffffff1c}
+#shoot :is(input,select){margin:0;accent-color:#f7f9ff;cursor:pointer}
+#shoot input[type=range]{height:20px;flex:1}
+#shoot :is(output,#seconds){font-size:12px;color:#d7dbe1}
+#shoot #duration{min-width:51px;text-align:right}
+#shoot label{display:grid;gap:4px;color:#b4bac2;font-size:11px;font-weight:500}
+#shoot select{color:white;background-color:transparent;border:none;border-radius:3px;font-size:13px;font-weight:550;padding:0 3px 0 0}
+#shoot option{color:CanvasText;background:Canvas}
+#shoot .shot-main>label:first-child{min-width:135px}
+#shoot :is(.shot-main,.shot-save,#adjust,#producing) button,#shoot #reveal{font-size:12px;border-radius:8px;padding:0 14px;min-height:39px;background:#ffffff10;color:#fff}
+#shoot #film,#shoot[data-camera=photo] #still{color:#17191d;background:#fff}
+#shoot :is(#film,#still):not(:disabled):hover{background:#ccd7e4;color:#0f1214}
+#shoot #adjust{border-top:1px solid #ffffff1c;margin-top:14px;align-items:flex-end;gap:18px;padding:11px 0 0}
+#shoot #adjust label{flex:1;max-width:160px}
+#shoot #adjust label span{display:flex;align-items:center;justify-content:space-between;white-space:nowrap;gap:5px}
+#shoot #adjust button{background:none;color:#b5c7e4;min-height:28px;padding:0 4px}
+#shoot:not([data-camera=roller]) .drive-only{display:none}
+#shoot.clean :is(.shot-deck,.shot-top){visibility:hidden;pointer-events:none}
+#shoot #reveal{position:absolute;top:22px;right:22px;z-index:5;background:#11151a8c;opacity:.35}
+#shoot #reveal:hover{opacity:1}
+#shoot #producing{position:absolute;inset:0;display:grid;place-items:center;background:#0006;z-index:5}
+#shoot #producing>div{display:grid;justify-items:center;gap:13px;max-width:90%;padding:22px 28px}
+#producing progress{accent-color:#f9faff;width:220px;max-width:100%;height:9px}#producing small{color:#bbc2cc}
+.only-sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@media(max-width:810px){
+  #shoot{padding:12px}
+  #shoot .shot-deck{padding-inline:13px}
+  #shoot .shot-main{gap:12px}
+  #shoot :is(.shot-main,.shot-save) button{padding:0 11px}
+  #shoot #options span{display:none}#shoot #adjust{flex-wrap:wrap;gap:13px 16px}
+  #shoot #adjust label{min-width:90px}
+}
+@media(max-width:650px){
+  #shoot{padding:10px}.shot-top{gap:6px}
+  #shoot .shot-tabs button{font-size:11.5px;padding:0 11px;gap:5px}
+  #shoot .shot-tabs svg{display:none}
+  #shoot .shot-deck{padding:5px 10px 10px;max-height:57%;overflow:auto}
+  #shoot :is(.shot-main,.shot-timeline){gap:8px}
+  #shoot .shot-main{justify-content:space-between}
+  #shoot .shot-main>label:first-child{min-width:0;flex:1;max-width:180px}
+  #shoot :is(#preset,#ratio){max-width:100%;font-size:12px}
+  #shoot .shot-save{margin-left:0}
+  #shoot .shot-save span{display:none}
+  #shoot #adjust label{min-width:96px;max-width:160px}
+  #shoot #adjust{margin-top:9px;gap:9px 13px}
+  #shoot .shot-timeline{padding-bottom:4px;margin-bottom:5px}
+  #shoot #duration{min-width:35px}
+  #shoot .shot-main button{padding:0;width:36px}
+  #shoot .shot-tools button{width:29px}
+  #shoot .shot-top :is(.shot-tools,.shot-tabs) button{height:32px}
+  #shoot .shot-top :is(.shot-tools,.shot-tabs){padding:3px;border-radius:10px}
+}
+@media(max-width:370px){#shoot .shot-tabs button{font-size:11px;padding:0 8px}#shoot .shot-main button{width:31px}#shoot .shot-main{gap:5px}#shoot .shot-save{gap:5px}#shoot #ratio{max-width:58px}}
+@media(max-height:510px) and (orientation:landscape){
+  #shoot{padding:7px 11px}#shoot .shot-top .shot-tabs button{font-size:11px;height:27px;padding:0 10px}#shoot .shot-tools button{height:27px}
+  #shoot .shot-deck{padding:3px 10px 8px;max-height:46%}#shoot .shot-timeline{padding-bottom:0;margin-bottom:0}#shoot .shot-main{gap:10px}
+  #shoot #adjust{gap:10px;padding-top:6px;margin-top:7px}#shoot #adjust label{min-width:50px}#shoot #adjust input{max-width:100%}
+  #shoot .shot-save span{display:none}
+}
+
+
+html.screening body{grid-template-rows:0 1fr}
+html.screening .studio-bar{visibility:hidden}
+#shoot #reveal{opacity:.86;transition:opacity .35s ease}
+#shoot #reveal.away:not(:focus-visible):not(:hover){opacity:0;pointer-events:none}
+
+
+#shoot .shot-top{position:relative}
+#shoot .shot-deck{width:min(842px,100%)}
+#shoot #adjust{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px 24px;align-items:start}
+#shoot #adjust :is(input,select){width:100%;height:22px}
+#shoot #adjust label{min-width:0;max-width:none}
+#shoot #resetShot{align-self:end;justify-self:end}
+#shoot:not([data-camera=roller]) #adjust{grid-template-columns:1.3fr 1.3fr 1.2fr 1.1fr 1fr auto}
+#shoot .shot-scenes{display:flex;gap:2px;padding:5px;pointer-events:auto;border:1px solid #ffffff20;background:#14171c;box-shadow:0 4px 24px #0002;border-radius:12px;align-items:center}
+#shoot .shot-scenes button{padding:0 12px;height:33px;border-radius:8px;font-size:12px;color:#d5d7de}
+#shoot .shot-scenes i{width:10px;height:10px;border-radius:50%;background:linear-gradient(155deg,#fff2c0,#c67340 86%)}
+#shoot [data-scene=city] i{background:linear-gradient(135deg,#fbcffd,#7f50ee 80%)}
+#shoot [data-scene=mountain] i{background:linear-gradient(135deg,#d2f4ff,#30a68a 75%)}
+#shoot [data-scene=tunnel] i{background:linear-gradient(135deg,#a2dafe,#456485 80%)}
+#shoot.clean :is(.shot-tabs,.shot-tools,.shot-scenes){pointer-events:none}
+#shoot #pathKeys{display:flex;gap:9px;align-items:center;border-bottom:1px solid #ffffff1c;padding:0 0 9px;margin-bottom:7px}
+#shoot #pathKeys button{font-size:12px;padding:6px 10px;border:1px solid #ffffff25;border-radius:7px}
+#shoot #pathKeys button[aria-pressed=true]{background:#f3f4f6;color:#17191d}
+#shoot #pathKeys span{font-size:12px;color:#bbbfc7;line-height:1.4;margin:0 0 0 5px}
+#shoot .shot-main>label:first-child{min-width:110px}
+#shoot .shot-main select{max-width:153px}
+#shoot .shot-deck,#shoot .shot-top{flex-shrink:0}
+#shoot .shot-deck{max-height:49%}
+#shoot .shot-timeline input{min-width:48px}
+#shoot input[type=range]{touch-action:pan-y}
+#shoot label{cursor:pointer}
+#shoot #adjust button{min-height:32px}
+#shoot[data-camera=roller] .shot-main{gap:clamp(11px,1.5vw,24px)}
+#shoot .shot-timeline{padding-bottom:5px}
+#shoot .shot-timeline button{height:34px}
+@media(max-width:1040px){
+  #shoot .shot-scenes button{padding:0 8px;gap:6px;font-size:11px}
+  #shoot .shot-scenes i{width:8px;height:8px}
+  #shoot .shot-scenes{gap:0}
+  #shoot :is(.shot-tabs) button{padding:0 11px}
+}
+@media(max-width:850px){
+  #shoot .shot-top{flex-wrap:wrap;gap:8px}
+  #shoot .shot-scenes{order:3;flex:0 0 100%;justify-content:center;align-self:center;background:none;border:none;padding:0;gap:5px;box-shadow:none}
+  #shoot .shot-scenes button{border:1px solid #ffffff21;background:#171a20;border-radius:20px}
+  #shoot #adjust,#shoot:not([data-camera=roller]) #adjust{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px 16px}
+  #shoot #adjust select{max-width:100%}
+  #shoot .shot-save span{display:none}
+  #shoot #resetShot{grid-column:-2}
+}
+@media(max-width:650px){
+  #shoot .shot-main{flex-wrap:wrap}
+  #shoot .shot-main select{max-width:100%}
+  #shoot[data-camera=roller] .shot-main{gap:8px}
+  #shoot[data-camera=roller] .shot-main>label:first-child{min-width:0;max-width:130px}
+  #shoot[data-camera=roller] .shot-main .drive-only{max-width:82px}
+  #shoot[data-camera=roller] .shot-main label:nth-child(2){max-width:55px}
+  #shoot .shot-scenes button{font-size:10.5px;gap:4px;height:29px;padding-inline:8px}
+  #shoot #pathKeys span{font-size:10px}
+  #shoot .shot-deck{max-height:47%}
+  #shoot #adjust label span,#shoot #adjust output{font-size:10px}
+  #shoot #adjust select{font-size:12px}
+  #shoot #adjust,#shoot:not([data-camera=roller]) #adjust{gap:9px 14px}
+  #shoot #adjust label{gap:2px}
+  #shoot #adjust input{height:24px}
+}
+@media(max-width:420px){
+  #shoot .shot-scenes{justify-content:space-between;gap:3px}
+  #shoot .shot-scenes button{padding-inline:6px}
+  #shoot .shot-main>label:first-child{min-width:0}
+  #shoot[data-camera=roller] .shot-main{gap:7px;display:grid;grid-template-columns:1.45fr .85fr 1.1fr 34px auto}
+  #shoot .shot-main label{min-width:0}
+  #shoot #pathKeys{gap:5px}
+  #shoot .shot-save{gap:3px}
+  #shoot .shot-main button{width:33px}
+}
+@media(max-width:367px){
+  #shoot .shot-scenes i{display:none}
+  #shoot #adjust,#shoot:not([data-camera=roller]) #adjust{grid-template-columns:1fr 1fr}
+  #shoot[data-camera=roller] .shot-main{gap:4px;grid-template-columns:1.4fr .9fr 1fr 32px auto}
+}
+@media(max-height:510px) and (orientation:landscape){
+  #shoot .shot-scenes{display:none}
+  #shoot .shot-deck{max-height:41%}
+  #shoot .shot-timeline{padding-bottom:1px}
+  #shoot .shot-timeline button{height:27px}
+  #shoot .shot-main{padding-top:3px}
+  #shoot #adjust,#shoot:not([data-camera=roller]) #adjust{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+
+
+@media(max-width:575px) and (orientation:portrait){
+  #shoot .shot-main,#shoot[data-camera=roller] .shot-main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.9fr) minmax(0,1.1fr);gap:9px 12px}
+  #shoot .shot-main>label:first-child,#shoot[data-camera=roller] .shot-main>label:first-child,
+  #shoot[data-camera=roller] .shot-main>label:nth-child(2),#shoot[data-camera=roller] .shot-main .drive-only{max-width:none}
+  #shoot:not([data-camera=roller]) .shot-main>label:first-child{grid-column:span 2}
+  #shoot .shot-main select,#shoot #ratio{height:24px;width:100%;max-width:100%}
+  #shoot #options{grid-column:1}
+  #shoot .shot-main button{width:100%;min-height:36px;padding-inline:6px;font-size:11.5px;gap:6px}
+  #shoot .shot-save{grid-column:2 / -1;gap:8px;width:100%;margin-left:0}
+  #shoot .shot-save span,#shoot #options span{display:inline}
+  #shoot .shot-main span{white-space:nowrap}
+  #shoot .shot-main>label{gap:1px}
+  #shoot .shot-main svg{width:15px;height:15px}
+  #shoot .shot-deck{max-height:49%;overflow:auto;scrollbar-gutter:stable}
+}
+@media(max-width:367px) and (orientation:portrait){
+  #shoot .shot-main,#shoot[data-camera=roller] .shot-main{gap:7px}
+  #shoot .shot-main button{padding-inline:3px;font-size:11px;gap:4px}
+  #shoot .shot-main svg{display:none}
+}
+
+
+#shoot[data-subject=car] .engine-only,#shoot[data-subject=engine] .car-only{display:none}
+#shoot #subject{color:#d0ddf1;border:1px solid #a0b1c738;margin-left:5px;background:#12151a}
+#shoot #subject:hover{background:#30363e}
+#shoot[data-subject=engine] #adjust{grid-template-columns:1.2fr 1fr 1fr 1fr auto}
+@media(max-width:1170px){
+  #shoot[data-camera=roller]:has(#subject:not([hidden])) .shot-top{gap:8px;flex-wrap:wrap}
+  #shoot[data-camera=roller]:has(#subject:not([hidden])) .shot-scenes{order:3;justify-content:center;flex:0 0 100%;padding:0;border:0;background:none}
+}
+@media(max-width:810px){
+  #shoot[data-subject=engine] #adjust{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:575px) and (orientation:portrait){
+  #shoot[data-subject=engine] .shot-main:has(#actionRow:not([hidden]))>label:first-child{grid-column:auto}
+  #shoot .shot-tabs button{padding:0 9px}
+  #shoot #subject{padding:0 10px;margin-left:2px}
+}
+@media(max-width:390px){
+  #shoot .shot-tabs button{padding:0 7px}
+  #shoot #subject{padding:0 7px}
+}
+@media(max-width:340px){
+  #shoot .shot-tabs button{font-size:11px;padding:0 5px}
+  #shoot #subject{font-size:11px;padding:0 5px}
+}
+
+
+/* Keep the editor on the same deck as the playhead so the output frame
+   stays fully visible when the cut list opens. */
+#shoot #editCuts,#shoot #cutEditor button,#shoot #cutCamera{min-height:32px;border-radius:7px;padding:0 11px;background:#ffffff0d;color:#e3e7ed;border:1px solid #ffffff17;font-size:12px}
+#shoot #editCuts[aria-expanded=true],#shoot #cutList [aria-pressed=true]{background:#ecf0f6;color:#15171c}
+#shoot #cutEditor button:disabled{opacity:.33;cursor:default}
+#shoot #cutEditor :is(button:not(:disabled),select):hover,#shoot #editCuts:hover{background:#424958;color:white}
+#shoot #cutEditor{margin-bottom:7px;padding-bottom:9px;border-bottom:1px solid #ffffff1c}
+#shoot #cutList{display:flex;gap:6px;margin-bottom:7px}
+#shoot #cutList button{min-width:0;flex:1 1 0;gap:6px;padding:0 7px;justify-content:flex-start;font-size:11.5px}
+#shoot #cutList button.over{outline:2px solid #98bcff}
+#shoot #cutList span{font-variant-numeric:tabular-nums;opacity:.66}
+#shoot #cutList b{font-weight:550;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#shoot .cut-tools{display:flex;align-items:center;gap:6px}
+#shoot #cutCamera{width:150px;min-width:0;padding-right:2px;font-weight:600}
+#shoot #cutSpan{margin-inline:5px auto;color:#b9c2d1;font-feature-settings:"tnum"}
+#shoot #cutEditor :is(#cutBefore,#cutAfter){padding:0;width:35px;font-size:16px}
+#shoot #cutEditor #cutReset{background:none;border-color:transparent;color:#b4c7e4;padding-right:0}
+@media(max-width:650px){
+  #shoot #editCuts,#shoot #cutEditor button,#shoot #cutCamera{font-size:11.5px;min-height:32px;padding-inline:7px}
+  #shoot #cutList button{justify-content:center;font-size:13px}
+  #shoot #cutList span{opacity:1}
+  #shoot #cutList b,#shoot #cutSpan{display:none}
+  #shoot #cutCamera{flex:1;padding-left:5px}
+  #shoot #cutEditor #cutReset{margin-left:auto}
+}
+@media(max-width:495px){
+  #shoot #cutList{gap:4px}
+  #shoot .cut-tools{display:grid;grid-template-columns:minmax(0,1fr) 34px 34px auto auto;gap:5px}
+  #shoot #cutCamera{width:100%}
+  #shoot #cutEditor{position:relative}
+  #shoot #cutEditor #cutReset{position:absolute;right:1px;top:0;min-height:32px;width:64px;padding:0}
+  #shoot #cutList{padding-right:69px}
+  #shoot #cutList button{padding:0}
+  #shoot #cutEditor :is(#cutBefore,#cutAfter){width:100%}
+  #shoot #editCuts{font-size:11px;padding:0 7px}
+  #shoot .shot-timeline{gap:5px}
+}
+@media(max-width:360px){
+  #shoot #cutEditor button,#shoot #cutCamera{font-size:11px;padding-inline:4px}
+  #shoot .cut-tools{gap:3px;grid-template-columns:minmax(0,1fr) 29px 29px auto auto}
+  #shoot .shot-timeline #duration{display:none}
+}
+
+
+/* In a short landscape viewport the cut list takes the place of
+   the camera controls until the editor is closed. */
+@media(max-height:500px) and (min-width:580px){
+  #shoot .shot-deck:has(#cutEditor:not([hidden])) .shot-main{display:none}
+  #shoot .shot-deck:has(#cutEditor:not([hidden])){padding-bottom:6px}
+}
+
+
+#shotLink{margin:auto;color:#f6f6f8;background:#17191e;padding:21px;border:1px solid #ffffff26;border-radius:16px;width:min(395px,90vw);pointer-events:auto}
+#shotLink::backdrop{background:#04060ac9}
+#shotLink h2{font-size:17px;margin:0 0 9px}
+#shotLink p{color:#b4b9c3;font-size:13px;line-height:1.5;margin:0 0 15px}
+#shoot #shotLink input{width:100%;cursor:text;font-size:14px;color:#fff;background:#0a0b0e;padding:10px;border:1px solid #ffffff35;border-radius:8px}
+#shoot #shotLink button{margin-top:15px;float:right;background:#eef0f3;color:#11141a;border-radius:8px;padding-inline:18px}
+@media(max-width:398px){
+  #shoot .shot-top{gap:4px}
+  #shoot .shot-top .shot-tools button{width:26px}
+  #shoot .shot-top .shot-tabs button{padding-inline:6px}
+}
+@media(max-width:342px){
+  #shoot .shot-top .shot-tabs button{padding-inline:4px;font-size:10.5px}
+}

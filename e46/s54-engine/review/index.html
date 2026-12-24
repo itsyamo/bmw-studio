@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#13161a">
+<title>S54B32 gallery · M3 Studio</title>
+<link rel="icon" href="../../../garage/mark.svg">
+<link rel="stylesheet" href="review.css">
+</head>
+<body>
+<svg class="icons" aria-hidden="true">
+  <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5ZM3 7l9 5 9-5m-9 5v10"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+  <symbol id="save" viewBox="0 0 24 24"><path d="M12 4v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+  <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></symbol>
+  <symbol id="minus" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6M7 10h6"/></symbol>
+</svg>
+<header>
+  <div class="brand"><img src="../../../garage/mark.svg" width="25" height="20" alt=""><strong>S54B32</strong><span>Gallery</span></div>
+  <nav id="sections" aria-label="Gallery sections"></nav>
+  <a id="exit" href="../../../#e46/engine" title="Return to engine" aria-label="Return to engine"><svg><use href="#x"/></svg></a>
+</header>
+<main id="gallery">
+  <section id="art">
+    <div id="frame">
+      <div id="glass"><img id="still" alt="" draggable="false"></div>
+      <video hidden id="player" controls playsinline preload="none"></video>
+      <div id="fault" role="status" hidden>Couldn’t load the file. <a id="again" href="">Open the original</a></div>
+    </div>
+    <div id="caption">
+      <div class="copy" aria-live="polite"><small id="serial"></small><h1 id="title"></h1><p id="captionText"></p></div>
+      <div class="actions">
+        <button id="openView" title="Inspect in 3D" aria-label="Inspect in 3D"><svg><use href="#cube"/></svg><span>Inspect in 3D</span></button>
+        <button id="zoomToggle" title="Zoom" aria-label="Zoom in"><svg><use href="#zoom"/></svg></button>
+        <a id="download" download title="Download original" aria-label="Download original"><svg><use href="#save"/></svg></a>
+        <button id="prev" title="Previous (←)" aria-label="Previous"><svg><use href="#back"/></svg></button>
+        <button id="next" title="Next (→)" aria-label="Next"><svg><use href="#back"/></svg></button>
+      </div>
+    </div>
+    <div id="stageNote" hidden><p id="question"></p><div id="links"></div></div>
+  </section>
+  <aside id="strip" aria-label="Choose a view"></aside>
+</main>
+<main id="checks" hidden>
+ <div class="sheet">
+  <div class="info">
+    <small>E46 M3 &nbsp; / &nbsp; US 6-speed manual</small>
+    <h1>Model checks</h1>
+    <p class="intro">This is a mesh reconstruction of the S54B32. The tests describe the digital assembly. Use BMW service information and measurements from the actual engine for physical work.</p>
+    <h2>Geometry and motion</h2>
+    <dl id="results"></dl>
+    <h2>Open measurements</h2>
+    <p>In the model, cylinder 1 sits at X = 0. Positive X points to the flywheel, positive Y to the exhaust and positive Z up the bores. All dimensions below are in millimeters.</p>
+    <dl>
+      <div><dt>Main centers · X</dt><dd>−45.5, 45.5, 136.5, 227.5, 318.5, 409.5 and 500.5. These are nominal midpoints.</dd></div>
+      <div><dt>Cam centers</dt><dd>Y = −60 intake and +60 exhaust. Both sit 135.65 above the deck. These are estimates.</dd></div>
+      <div><dt>Deck to pan rail</dt><dd>277 assumed. Deck at +217 relative to the crank and pan rail at −60. Verify both on the block.</dd></div>
+    </dl>
+    <p>The zero-offset wrist pin, casting profiles, follower geometry, hose and wire routes, sprockets and many other mating features remain provisional. See the dimension log for the source and confidence of individual features.</p>
+    <h2>Configuration</h2>
+    <p>The reference build is an October 2003 US manual with the first vacuum and oil separator layouts. It uses 12 paired follower clips with 24 working fingers. The brief listed 24 clips. The model uses the catalog quantity. The working head gasket thickness is 0.65 mm.</p>
+    <p>Opening a passage temporarily removes hardware and caps the ports. Tests check which ports connect in the bare mesh. They do not measure flow or pressure.</p>
+  </div>
+  <aside class="package"><small>S54B32 &nbsp; / &nbsp; 1:1</small><h2>Model files</h2>
+    <div id="downloads"></div>
+    <p>Both GLBs include the cycle and disassembly. The Blender file includes the editable hierarchy, materials and animation timeline.</p>
+    <p>Earlier models and their logs are in <button id="toStages">Build stages</button>.</p>
+  </aside>
+ </div>
+</main>
+<script type="module" src="review.js"></script>
+</body>
+</html>
