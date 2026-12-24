@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>S54B32 engine stand · E46 M3</title>
+<meta name="description" content="Inspect a US E46 M3 inline-six, look inside its assemblies and follow the engine cycle and disassembly order.">
+<link rel="stylesheet" href="stand.css">
+</head>
+<body>
+<header class="bar">
+  <a id="back" href="../"><svg viewBox="0 0 24 24"><path d="m10 5-7 7 7 7M4 12h17"/></svg>E46 M3</a>
+  <span class="slash">/</span><strong>Engine stand</strong>
+  <span id="qualityStatus" role="status" aria-live="polite" hidden></span>
+  <div class="bar-end"><div id="standLight"></div>
+    <button type="button" id="quality" aria-label="Full model detail" aria-pressed="false" hidden>HD</button>
+    <button id="openGallery" aria-label="Open gallery and checks" title="Renders, animations and checks" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m4 18 4-4 3 3 5-7 5 6"/></svg><span>Gallery</span></button>
+    <button id="guide" aria-haspopup="dialog" aria-label="Model notes" title="Model notes"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8v.2"/></svg><span>Model notes</span></button>
+    <a href="assets/S54_realtime.glb" download id="download" aria-label="Download GLB" title="Download GLB"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Download GLB</span></a>
+  </div>
+</header>
+<main>
+  <section id="engine-stand" aria-label="Engine stand">
+    <div id="view">
+      <canvas id="model" tabindex="0" aria-label="Three-dimensional engine. Drag to orbit, scroll to zoom, or use the arrows, plus and minus. Pick a component to inspect it."></canvas>
+      <div class="identity"><small>BMW M3 &nbsp; / &nbsp; E46</small><h1>S54B32</h1><p>3,246 cc &nbsp;·&nbsp; Inline-six &nbsp;·&nbsp; 333 hp</p></div>
+      <div id="tools" class="toolbox">
+        <button type="button" id="home" title="Reset camera" aria-label="Reset camera"><svg viewBox="0 0 24 24"><path d="m12 3 9 5v9l-9 5-9-5V8zM3 8l9 5 9-5M12 13v9"/></svg></button>
+        <button type="button" id="zoomIn" title="Zoom in" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+        <button type="button" id="zoomOut" title="Zoom out" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+        <button type="button" id="expand" title="Expand view" aria-label="Expand view" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+      </div>
+      <div id="inspection" hidden><button data-act="close" aria-label="Deselect part">×</button><b></b>
+        <span></span><div><button data-act="bench">Open on bench</button><button data-act="inspect">Part details</button></div></div>
+      <div id="notice" role="status" hidden></div>
+      <div id="loader" role="status"><span>Loading engine</span><progress max="100"></progress></div>
+      <div id="axis" aria-hidden="true"></div>
+      <div id="preset" class="pill"><select id="angles" aria-label="Camera view">
+        <option value="guided" hidden>Follow action</option><option value="iso">Three-quarter</option><option value="front">Front</option><option value="intake">Intake side</option>
+        <option value="exhaust">Exhaust side</option><option value="rear">Rear</option><option value="rearIso">Rear 3/4</option>
+        <option value="deckIso">Deck</option><option value="crossflow">Ports</option><option value="top">Top</option><option value="bottom">Bottom</option><option value="custom" disabled>Free orbit</option>
+      </select></div>
+      <div id="mode" class="switch" role="group" aria-label="View mode">
+        <button data-mode="assembled" aria-pressed="true">Assembled</button>
+        <button data-mode="exploded" aria-pressed="false">Exploded</button>
+        <button data-mode="section" aria-pressed="false">Section</button>
+        <button data-mode="passages" id="flowEntry" aria-pressed="false" hidden>Passages</button>
+      </div>
+      <div id="studyViews" class="switch" role="group" aria-label="Timing view" hidden>
+        <button data-study="train">All six</button><button data-study="one">Cylinder 1</button><button data-study="head">Valvetrain</button>
+      </div>
+      <div id="extra" class="pill" hidden>
+        <select id="breakdown" aria-label="Exploded assembly" hidden><option value="">All groups</option></select>
+        <select id="plane" aria-label="Section plane"><option value="y">Bore line</option><option value="x">Cylinder 1</option><option value="z">Horizontal</option></select>
+        <select id="cutFinish" aria-label="Section face style" title="Section face style" hidden><option value="machined">Material</option><option value="drawing">Hatched</option><option value="amber">Amber</option></select>
+        <button id="flip" title="Reverse cut" aria-label="Reverse cut"><svg viewBox="0 0 24 24"><path d="M3 8h18l-4-4m4 12H3l4 4"/></svg></button>
+        <input type="range" id="amount" aria-label="View amount" min="0" max="100" value="50">
+        <output id="measure"></output>
+        <button id="names" title="Toggle assembly labels" aria-label="Show assembly labels" aria-pressed="true" hidden><svg viewBox="0 0 24 24"><path d="M3 7h8m-8 5h5m-5 5h7m1-4 4-5h5"/><circle cx="10" cy="14" r="1.5"/></svg></button>
+      </div>
+      <div id="tooltip" hidden></div>
+    </div>
+    <section id="flowStrip" aria-label="Passage viewer" hidden>
+      <div role="group" id="circuits" aria-label="System"></div>
+      <label for="shellAmount">Housing opacity <input id="shellAmount" type="range" min="0" max="100" value="16"><output id="shellValue">16%</output></label>
+    </section>
+    <section id="transport" aria-label="Engine motion">
+      <div id="player">
+        <button id="play" aria-label="Play" title="Play or pause"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></button>
+        <select id="clip" aria-label="Animation"><option value="cycle">Engine cycle</option><option value="service">Disassembly</option><option value="bench" hidden>Workbench</option></select>
+        <input type="range" id="time" min="0" max="720" value="0" aria-label="Crank angle" step="1">
+        <output id="clock">0°</output>
+        <select id="rate" aria-label="Playback speed"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+      </div>
+      <div id="serviceRow" hidden>
+        <button id="previousOp" title="Previous action" aria-label="Previous action"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6M5 6v12"/></svg></button>
+        <select id="operation" aria-label="Teardown action"></select>
+        <button id="nextOp" title="Next action" aria-label="Next action"><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6M19 6v12"/></svg></button>
+        <button id="tracking" aria-pressed="true" title="Follow the active assembly" aria-label="Follow action"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg><span>Follow</span></button>
+      </div>
+      <div id="cycleRow"><span class="quiet">Firing order</span><div id="firing"></div><span class="quiet up" id="motionText"></span>
+        <button id="settings" aria-expanded="false" aria-controls="vanos">VANOS <span>+</span></button></div>
+      <div id="vanos" hidden>
+        <label>Intake <input id="intake" type="range" min="70" max="130" value="130"><output>130°</output></label>
+        <label>Exhaust <input id="exhaust" type="range" min="83" max="128" value="83"><output>83°</output></label>
+        <button id="defaults">Rest</button>
+      </div>
+    </section>
+  </section>
+  <aside>
+    <nav class="tabs" aria-label="Inspector">
+      <button id="assemblies" aria-pressed="true">Parts <span id="total"></span></button>
+      <button id="removal" aria-pressed="false">Teardown</button>
+      <button id="workbench" aria-pressed="false" hidden>Bench</button>
+      <button id="timingTab" aria-pressed="false" aria-controls="timingPanel" title="Valve timing and lift" hidden>Timing</button>
+      <button id="restore" title="Reset the assembly" aria-label="Reset the assembly"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4.4 10a8 8 0 1 1 1.5 7"/></svg></button>
+    </nav>
+    <section id="timingPanel" aria-label="Valve timing" hidden>
+      <div class="timingTitle"><h2>Valve timing</h2><button id="leaveTiming" title="Close timing" aria-label="Close timing">×</button></div>
+      <div id="studyHeader"><label for="cylNumber">Cylinder <select id="cylNumber" aria-label="Study cylinder"></select></label>
+        <span id="studyStroke"></span>
+      </div>
+      <div id="measurements">
+        <div class="inlet"><span>Intake lift</span><output id="inLift"></output></div>
+        <div class="outlet"><span>Exhaust lift</span><output id="outLift"></output></div>
+        <div><span>Pin height</span><output id="pinHeight"></output></div>
+      </div>
+      <div id="liftGraph" tabindex="0" role="slider" aria-label="Crank angle, degrees" aria-valuemin="0" aria-valuemax="720" aria-valuenow="0">
+        <svg viewBox="0 0 312 150" aria-hidden="true">
+          <g id="plotGrid"></g>
+          <path id="inTrace" class="inlet trace"></path><path id="outTrace" class="outlet trace"></path>
+          <path id="needle"></path>
+          <circle class="inlet" id="inPoint" r="3.5"/><circle class="outlet" id="outPoint" r="3.5"/>
+        </svg>
+      </div>
+      <div class="timingHint"><span>Drag to scrub</span><button id="fireAt">Fire at 0°</button></div>
+      <div id="studyControls"></div>
+      <p class="caveat">Lift comes from the animated valves. The cam profile is estimated. VANOS angles are in crank degrees. Pin height is measured from the crank axis.</p>
+    </section>
+    <section id="flowPanel" aria-label="Passage details" hidden>
+      <small>S54B32 &nbsp; / &nbsp; Passage study</small>
+      <h2 id="coreTitle"></h2>
+      <p id="coreInfo"></p>
+      <div class="tools">
+        <button id="allCores" hidden>Show together</button>
+        <button class="solid" id="seeHost" hidden></button>
+      </div>
+      <div id="cores" role="group" aria-label="Isolate a passage"></div>
+      <p class="caveat">Colors show spaces inside the bare housings. The openings are capped for inspection. The shapes are estimated and do not predict flow or capacity.</p>
+    </section>
+    <div id="search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input type="search" id="query" placeholder="Find a part or ID" aria-label="Find a part or ID" autocomplete="off"></div>
+    <div id="unitRow" hidden><label for="unit">Position</label><select id="unit"></select></div>
+    <div id="details" hidden></div>
+    <div id="tree"></div>
+    <div id="status"><span id="count" aria-live="polite">Reading parts</span><button id="showAll">Show all</button></div>
+  </aside>
+</main>
+<dialog id="notes"><form method="dialog"><button class="close" aria-label="Close model notes">×</button></form>
+  <small>E46 M3 &nbsp; / &nbsp; US 6-SPEED MANUAL</small><h2>About this model</h2>
+  <p>Inspect the S54B32 on a stand. Cylinder 1 is at the timing end. The blue axis points toward the flywheel. The bores are vertical here.</p>
+  <p>Drag to turn, pinch or scroll to zoom, and right-drag to pan. Pick a part to see its material, references and removal order. Use the eye beside a group to reveal what sits underneath.</p>
+  <p>HD loads the 3.11-million-triangle model for close inspection. It keeps the current view and animation position. Switch it off for smoother motion. Download GLB saves the edition you are viewing.</p>
+  <p>Timing shows the valve lift for each cylinder. Drag the graph to turn the crank and move the VANOS sliders to compare cam timing. Choose Cylinder for a cut through one set of valves, or watch all six together.</p>
+  <p>Teardown follows the engine in 14 chapters. Use the action list to jump to a specific release. Dragging the camera gives you manual control. Choose Follow to return to the guided view. Flexible lines and springs can be stowed in place. Captive hardware travels with its assembly.</p>
+  <p>Bench isolates a single assembly. Choose an assembly, play the sequence or step through the operations. The last component stays in view. Pick a component to open its details. Teardown returns to your previous point in the full sequence.</p>
+  <p>Passages shows the cavities inside selected components with the hardware removed. Pick a color to isolate a connected space. Adjust housing opacity to compare the passage with the casting around it.</p>
+  <p>The bore, stroke, rod length and nominal journal diameters follow BMW training data. Casting shapes, cam locations and many interfaces are estimated. The dimension log distinguishes 1,495 exact entries from 12,177 estimates, including tooling and placement. Each complete part still has estimated features. Use this model for visualization. It cannot establish machining tolerances, safe clearances or repair instructions.</p>
+  <div id="files">
+    <a href="S54_dimension_log.csv" download>Dimension log</a>
+    <a href="S54_parts.csv" download>Parts list</a>
+    <a href="S54_callouts.csv" download>Diagram index</a>
+    <a href="review/index.html#checks" id="openChecks">Renders and checks</a>
+    <a href="assets/S54_full.glb" download>Full-detail GLB</a>
+    <a href="S54_engine.blend" download>Blender source</a>
+  </div>
+</dialog>
+<dialog id="gallery" aria-label="S54 gallery and checks">
+  <iframe id="reviewFrame" title="S54B32 renders, checkpoints and checks" allow="fullscreen"></iframe>
+</dialog>
+<script src="../../lighting/controls.js"></script>
+<script type="module" src="stand.js"></script>
+</body></html>

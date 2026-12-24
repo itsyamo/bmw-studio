@@ -1,0 +1,12 @@
+# Local exports, draft renders and tool caches
+/f80/bay/review/
+node_modules/
+__pycache__/
+*.pyc
+*.blend1
+*.blend2
+.DS_Store
+Thumbs.db
+.env
+.env.*
+*.log

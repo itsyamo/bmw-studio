@@ -1,0 +1,10 @@
+node_modules/
+__pycache__/
+*.glb.tmp
+*.blend1
+work/
+
+tools/travel/bin/
+tools/travel/obj/
+tools/reduce/bin/
+tools/reduce/obj/

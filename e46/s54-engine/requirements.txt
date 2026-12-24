@@ -1,0 +1,8 @@
+# Recipe and offline checks. The website itself needs none of these.
+manifold3d==4.0.0
+numpy==2.3.5
+scipy==1.18.1
+shapely==2.2.0
+libigl==2.6.3
+# Optional local encoder for tools/film.mjs
+imageio-ffmpeg==0.8.2

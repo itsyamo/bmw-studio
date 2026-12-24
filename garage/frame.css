@@ -1,0 +1,234 @@
+@font-face{font-family:Inter;src:url(../e46/s54-engine/assets/inter-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+html[data-studio] {--acc:#fa6158;--on:#130f10;--line:#2b2d32;--ink:#f0f2f4;--mut:#a9afb7;--fill:#24272b;--bg:#15171b}
+html[data-studio] body{font-family:Inter,system-ui,sans-serif}
+[data-studio] #light,[data-studio] #standLight,[data-studio] #ttl>a{display:none!important}
+[data-studio] #ttl{top:clamp(20px,3vh,38px);left:clamp(23px,2.6vw,44px);max-width:calc(100% - 230px)}
+[data-studio] #ttl h1{font:620 clamp(21px,2vw,31px)/1.17 Inter,system-ui,sans-serif;letter-spacing:-.05em}
+[data-studio] #ttl #sub{margin-top:8px;font-size:13px;line-height:1.45;letter-spacing:-.01em}
+[data-studio] #cmp{padding:3px;background:#14171bd4;border:1px solid #ffffff21;border-radius:11px;top:clamp(20px,3vh,38px);right:clamp(16px,2.5vw,40px)}
+[data-studio] #cmp button{font-family:inherit;font-size:12px;font-weight:550;min-height:32px;border:0;box-shadow:none;height:32px;border-radius:8px;padding:0 12px;color:#e7e8ea}
+[data-studio] #cmp button[aria-pressed=true]{background:#f3f5f8;color:#15171b}
+[data-studio] main #foot{padding:0 clamp(18px,2.5vw,42px) clamp(11px,2.5vh,24px)}
+[data-studio] #views button{font-family:inherit;font-weight:550;font-size:13px}
+[data-studio] #paint{font-size:13px}
+[data-studio] #panel h2{font:625 17px/1.28 Inter,sans-serif;letter-spacing:-.5px;padding:18px 18px 10px}
+[data-studio] #q{background:#24272b;font-size:14px;border:1px solid #ffffff0e;border-radius:9px}
+[data-studio] #q::placeholder{color:#a1a5ab}
+[data-studio] #list{scrollbar-width:thin;scrollbar-color:#35383c transparent}
+[data-studio] #list .hd{font-size:13px;line-height:1.35;padding:13px 18px;gap:3px 14px}
+[data-studio] #list .nm{font-size:13.5px;font-weight:480;line-height:1.35}
+[data-studio] #list .br{font-size:11.5px}
+[data-studio] #list .pr,[data-studio] #build .num{font:570 14px/1.25 Inter,system-ui,sans-serif}
+[data-studio] #list .bd,[data-studio] #list .bd p,[data-studio] #list .bd a,[data-studio] #bl,[data-studio] #last{font-size:13px}
+[data-studio] #tabs button{font-weight:600;font-family:Barlow Condensed,sans-serif;font-size:17px}
+[data-studio] #build{border-color:#393e45;background:#181a1e}
+[data-studio] #bh{font-size:14px}
+[data-studio] #standOpen{display:flex;width:100%;padding:12px 17px;align-items:center;justify-content:space-between;gap:12px;font-size:12px}
+[data-studio] #standOpen b{font-size:13px;font-weight:630;margin-right:9px}
+[data-studio] #standOpen:hover{background:#24272b}
+:is([data-studio=cars],[data-studio=explore],[data-studio=shoot]) main{display:block;width:100%;height:100dvh}
+:is([data-studio=cars],[data-studio=explore],[data-studio=shoot]) #stage{display:block;width:100%;height:100%;margin:0;padding:0}
+:is([data-studio=cars],[data-studio=explore],[data-studio=shoot]) :is(#panel,#dots){display:none!important}
+:is([data-studio=cars],[data-studio=shoot]) #stage>:not(canvas):not(#load){display:none!important}
+[data-studio=shoot] #cv{pointer-events:none}
+[data-studio=engine]{--paper:#15171b;--line:#30343b;--soft:#22262d;--ink:#f1f3f5;--accent:#f06258;--blue:#9bc5ff;--muted:#a3aab3}
+[data-studio=engine] .bar{height:46px;font-size:13px;background:#17191e;padding:0 20px}
+[data-studio=engine] body{grid-template-rows:46px minmax(0,1fr)}
+[data-studio=engine] #view:not([data-light=garage]){color:#1a2027;--muted:#59626b;--ink:#15191e;--line:#d3d9dd}
+[data-studio=engine] #view :is(.pill,.switch,.toolbox){color:#16191d;--line:#d3d9dd;--soft:#e8edf0;--ink:#16191d;--paper:#fff}
+[data-studio=engine] #view select{color:#16191d}
+[data-studio=engine] :is(#transport,aside,nav,#details,#status,#cycleRow,#tree,#search,#notes){background:var(--paper);color:var(--ink)}
+[data-studio=engine] :is(aside,#transport,nav,#details,#status,#search,#notes,.bar) :is(input,select,button,a){color:inherit}
+[data-studio=engine] select option{color:CanvasText;background:Canvas}
+[data-studio=engine] #notes p{color:#bcc5ce}
+[data-studio=engine] #back{font-size:0;gap:0}
+[data-studio=engine] #back::after{font-size:13px;content:'Back';margin-left:5px}
+@media(max-width:860px){
+  [data-studio] #ttl{left:14px;top:14px;max-width:calc(100% - 152px)}
+  [data-studio] #ttl h1{font-size:17px}
+  [data-studio] #cmp{right:10px;top:8px;padding:2px}
+  [data-studio] #cmp button{font-size:11px;min-height:30px;height:30px;padding:0 8px}
+  [data-studio] main #foot{padding:0 11px 3px;gap:0}
+  [data-studio] #views button{font-size:11.5px}
+  [data-studio] #panel #q{font-size:16px;min-height:38px}
+  [data-studio] #panel #find{padding:6px 12px}
+  [data-studio] #standOpen{padding:8px 13px}
+  [data-studio] #list .hd{padding:11px 13px}
+  [data-studio] #panel h2{padding:14px 13px 8px;font-size:16px}
+  [data-studio=engine] .bar{padding:0 13px}
+}
+@media(max-width:400px){[data-studio] #ttl h1{font-size:15px}[data-studio] #tabs button{font-size:16px}[data-studio] #views button{font-size:11px}}
+@media(max-height:570px) and (orientation:landscape){[data-studio] #ttl p{display:none}[data-studio] #ttl h1{font-size:15px}[data-studio] #ttl{left:10px;top:13px}[data-studio] #cmp{top:7px;right:9px}}
+
+
+/* Keep all details legible against the dark inspector and daylight stage. */
+[data-studio=engine] :is(.bar #download,.tools .solid,.action){background:#eff2f6;color:#13171c}
+[data-studio=engine] :is(.bar #download:hover,.tools .solid:hover,.action:hover){background:#dbe4ed}
+[data-studio=engine] :is(#search,.tools button:not(.solid)){background:#262a30;box-shadow:none}
+[data-studio=engine] #query::placeholder{color:#a1aab3}
+[data-studio=engine] #total{color:#c7d0d9;background:#30363d}
+[data-studio=engine] :is(.sub,.summary:hover,.row:hover,.step:hover,.tools button:not(.solid):hover){background:#21252b}
+[data-studio=engine] :is(#firing button[aria-pressed=true],.step[aria-current=true],.row.selected){color:#ff948d;background:#483033}
+[data-studio=engine] .bar #guide,[data-studio=engine] :is(#status,aside) :is(.code,.eye,nav button:not([aria-pressed=true]),.close){color:#a1abb7}
+[data-studio=engine] :is(#status,#notes,#details) :is(a,.eye,#showAll):hover{color:#fa857d}
+[data-studio=engine] #view .switch [aria-pressed=true]{color:#fff;background:#171a20}
+[data-studio=engine] #notes #files a{color:var(--blue)}
+[data-studio=engine] #view #extra{color:#16191d;--muted:#5b6269;--soft:#e8edf0;--ink:#16191d;--line:#d3d9dd}
+@media(max-width:860px), (max-height:550px){
+  [data-studio] #stage #foot{flex-flow:column nowrap;align-items:stretch}
+  [data-studio] #stage :is(#views,#paint){overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap;overscroll-behavior:contain;white-space:nowrap}
+  [data-studio] #stage :is(#views,#paint)>*{flex:none}
+  [data-studio] #stage #paint{padding:0 5px}
+  [data-studio] #stage #paint :is(label,button){height:38px;width:31px}
+  [data-studio] #stage #views button{min-height:34px;padding:0 8px}
+  [data-studio=parts] #stage:not(.in) #cv{height:calc(100% - 44px)}
+  [data-studio=parts] #stage{background:linear-gradient(#191a1d,#131416)}
+  [data-studio=parts] #stage:not(.in) #foot{background:linear-gradient(transparent,#15171b 48%,#15171b)}
+  [data-studio=parts] #stage.near #foot{background:linear-gradient(transparent,#15171b 44px)}
+}
+
+
+[data-studio=shoot] #stage::after{display:none!important}
+[data-studio=cars] #stage::after{background:linear-gradient(130deg,#07090b9e,transparent 45%),linear-gradient(0deg,#07090b7a,transparent 23%)}
+
+
+/* The camera groups use display:contents. Flex the actual buttons so long
+   cabin labels do not shrink into each other on narrow stages. */
+[data-studio] #views button{flex:none}
+[data-studio] #views button[aria-pressed=true]{background:#ffffff21;box-shadow:inset 0 0 0 1px #ffffff25}
+[data-studio] #stage:is(.in,.near) #views button[aria-pressed=true]{background:#3e4650}
+@media(max-width:860px), (max-height:550px){
+  [data-studio] #stage #views button{flex:none;padding-inline:8px}
+  [data-studio] #stage.in #views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding-bottom:5px}
+  [data-studio] #stage.in #views:has([data-v="gauges"]){grid-template-columns:repeat(5,minmax(0,1fr))}
+  [data-studio] #stage.in #views:has([data-v="pedals"]){grid-template-columns:repeat(6,minmax(0,1fr))}
+  [data-studio] #stage.in #views button{white-space:normal;padding:3px;line-height:1.1;min-height:36px}
+  [data-studio=parts] #stage.bay-on #bayDetail{bottom:79px;right:12px;left:auto;transform:none;padding:6px 10px}
+}
+@media(max-width:510px){
+  [data-studio] #stage.in #views:has([data-v="pedals"]){grid-template-columns:repeat(4,minmax(0,1fr))}
+  [data-studio=explore] #stage.bay-on #bayDetail{bottom:112px}
+  [data-studio] #stage.bay-on #bayDetail{white-space:nowrap}
+}
+@media(max-width:420px){
+  [data-studio] #stage:not(.in) #views{gap:2px;justify-content:safe space-between}
+  [data-studio] #stage:not(.in) #views button{padding-inline:5px}
+}
+
+
+/* The film camera uses the same GPU scene and the stand's current selection. */
+html[data-filming] body,html[data-filming] main,html[data-filming] #engine-stand,
+html[data-filming] #view,html[data-filming] #model{
+  display:block!important;position:absolute;inset:0;width:100%;height:100%;margin:0;border:0;padding:0;max-height:none
+}
+html[data-filming] :is(.bar,aside,#engine-stand>:not(#view),#view>:not(#model)){display:none!important}
+html[data-filming] #model{pointer-events:none}
+
+
+/* A single finish selector follows the viewport of the car, including when
+   the parts list occupies the right third of the screen. */
+[data-studio] #finishBar{display:flex;gap:6px;align-items:center;justify-content:center;max-width:100%;color:#fff}
+[data-studio] #stage.in #finishBar,[data-studio] #finishBar #pn,
+[data-studio] #stage:not(.compact-colors) #finishBar :is(#colorPrev,#colorNext),
+[data-studio] #stage.compact-colors #finishBar #paint{display:none!important}
+[data-studio] #stage #finishBar #paint{padding:0}
+[data-studio] #stage #finishBar #paint :is(button,label){height:38px;width:29px}
+[data-studio] #stage #finishBar #paint i{width:20px;height:20px}
+[data-studio] #finishBar>button,[data-studio] #finishSheet button{display:flex;align-items:center;justify-content:center;font:inherit;cursor:pointer;border-radius:8px;border:0;color:inherit}
+[data-studio] #finishBar>button{min-height:39px;min-width:39px;background:#181c21b9;border:1px solid #ffffff21;backdrop-filter:blur(14px)}
+[data-studio] #finishBar>button:hover,[data-studio] #finishBar>button[aria-expanded=true]{background:#30343cf7}
+[data-studio] #finishBar #paintEdit{font:550 12px/1.17 Inter,sans-serif;gap:9px;padding:5px 9px;min-width:182px;justify-content:space-between;text-align:left;white-space:nowrap}
+[data-studio] #paintEdit :is(b,small),[data-studio] #finishSheet :is(b,small){display:block;font-weight:inherit}
+[data-studio] #paintEdit small{color:#c8cdd5;font-size:10px;margin-top:2px}
+[data-studio] #paintEdit b{overflow:hidden;text-overflow:ellipsis}
+[data-studio] .paintInfo{flex:1;min-width:0}
+[data-studio] #paintEdit[aria-expanded=true] svg{transform:rotate(180deg)}
+[data-studio] .paintSample,[data-studio] #customPaint i,[data-studio] #finishBar #paint i[data-finish]{box-sizing:border-box;border-radius:50%;width:22px;height:22px;flex:none;display:block;position:relative;border:1px solid #ffffff45}
+[data-studio] #finishBar #paint [aria-pressed=true] i{box-shadow:0 0 0 2px #141619,0 0 0 3.5px white}
+[data-studio] #finishBar i[data-finish]::after,[data-studio] .paintSample::after{position:absolute;content:"";inset:0;border-radius:inherit;background:linear-gradient(156deg,#fff2 0%,#ffffff60 25%,#ffffff16 26%,transparent 56%,#0006 92%)}
+[data-studio] :is(#finishBar,#finishSheet) i[data-finish="1"]::after{background:linear-gradient(154deg,#0004,#fffa 24%,#fffc 25%,#fff3 35%,#0004 56%,transparent 80%,#0007)}
+[data-studio] :is(#finishBar,#finishSheet) i[data-finish="2"]::after{background:linear-gradient(146deg,#fff6 9%,transparent 49%,#0004)}
+[data-studio] :is(#finishBar,#finishSheet) i[data-finish="3"]::after{background:linear-gradient(146deg,#ffffff16,#0002)}
+[data-studio] #stage.stack-controls #foot{flex-flow:column;align-items:stretch;gap:3px}
+[data-studio] #stage.stack-controls #finishBar{align-self:center;padding-bottom:4px}
+[data-studio] #stage.stack-controls #views{justify-content:safe center}
+[data-studio] #stage.stack-controls #paintEdit{width:min(252px,calc(100vw - 122px))}
+[data-studio] #stage.brief-controls:not(.in) #views{justify-content:space-between;gap:0}
+[data-studio] #stage.brief-controls:not(.in) #views button{padding:0 4px;min-height:36px}
+[data-studio] #stage.brief-controls #views button[data-brief]{font-size:0}
+[data-studio] #stage.brief-controls #views button[data-brief]::after{font-size:11px;content:attr(data-brief)}
+[data-studio] #stage.brief-controls #access{gap:2px}
+[data-studio] #stage.brief-controls #access i{width:4px;height:4px}
+[data-studio] #finishSheet[hidden]{display:none}
+[data-studio] #finishSheet{position:fixed;width:min(345px,calc(100vw - 16px));padding:14px;background:#171a1fee;backdrop-filter:blur(26px);border:1px solid #ffffff25;color:white;z-index:30;box-sizing:border-box;border-radius:16px;overflow:auto;box-shadow:0 16px 60px #0007;font:520 12px/1.3 Inter,sans-serif;overscroll-behavior:contain;scrollbar-width:thin}
+[data-studio] #finishSheet header{display:flex;align-items:center;gap:11px;margin-bottom:12px}
+[data-studio] #finishSheet header i{width:31px;height:31px}
+[data-studio] #finishSheet header b{font-size:14px;font-weight:620}
+[data-studio] #finishSheet header small{font-size:11px;color:#bdc3cb;margin-top:1px}
+[data-studio] #finishSheet button{background:#ffffff0a;padding:0 6px;min-height:35px}
+[data-studio] #finishSheet #closeSheet{flex:none;margin-left:auto;width:35px}
+[data-studio] #finishSheet #factoryChips{display:grid;grid-template-columns:repeat(8,1fr);justify-items:center}
+[data-studio] #finishSheet [data-swatch]{width:100%;background:transparent;padding:0;min-height:37px}
+[data-studio] #finishSheet [data-swatch] i{width:24px;height:24px}
+[data-studio] #finishSheet [data-swatch][aria-pressed=true] i{box-shadow:0 0 0 2px #1a1e24,0 0 0 4px white}
+[data-studio] #customPaint{border-top:1px solid #ffffff16;display:flex;align-items:center;gap:6px;padding:11px 0;margin-top:8px}
+[data-studio] #customPaint label{position:relative;display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;background:#ffffff0a;border-radius:7px;min-height:35px;flex:1}
+[data-studio] #customPaint label input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+[data-studio] #customPaint label:focus-within{outline:2px solid #8abaff}
+[data-studio] #customPaint i{width:16px;height:16px}
+[data-studio] #customPaint #colorHex{font:500 13px/1.2 ui-monospace,monospace;width:82px;min-height:35px;background:#0b0c0f8f;color:white;border:1px solid #ffffff16;text-align:center;border-radius:7px}
+[data-studio] #customPaint #colorHex[aria-invalid=true]{border-color:#f47e74}
+[data-studio] #customPaint button{flex:1;font-size:11px}
+[data-studio] #finishSheet #coats{display:grid;grid-template-columns:repeat(4,1fr);background:#0d0e11ae;border-radius:9px;padding:3px}
+[data-studio] #finishSheet #coats button{font-size:11.5px;background:transparent;color:#c6cbd3}
+[data-studio] #finishSheet button:hover,[data-studio] #finishSheet #coats button:hover{background:#ffffff18}
+[data-studio] #finishSheet #coats button[aria-pressed=true]{color:#181a1f;background:#f1f3f6}
+@media(max-width:365px){
+  [data-studio] #stage.brief-controls:not(.in) #views button{padding-inline:2px}
+  [data-studio] #stage.brief-controls #access i{display:none}
+  [data-studio] #finishSheet{padding:11px}
+}
+@media(max-height:500px) and (orientation:landscape){
+  [data-studio] #stage.stack-controls #foot{padding-bottom:2px}
+  [data-studio] #stage.stack-controls #finishBar{padding-bottom:0}
+  [data-studio] #stage.stack-controls #views button{min-height:30px}
+}
+
+
+/* Keep the F80's twelve interior cameras in complete rows. */
+[data-studio] #stage.in.two-view-rows #views:has([data-v="pedals"]){display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+[data-studio] #stage.in.two-view-rows #views:has([data-v="pedals"]) button{white-space:normal;padding-inline:3px;line-height:1.1}
+[data-studio] #stage.in.brief-controls #views:has([data-v="pedals"]){grid-template-columns:repeat(4,minmax(0,1fr))}
+[data-studio=shoot] #stage.in.changed-trim #cmp{display:none}
+
+
+/* Leave the instrument panel and seats clear on a short or narrow stage. */
+[data-studio] #stage #moreViews{display:none}
+[data-studio] #stage.in.brief-cabin #views:has(#moreViews){
+  display:grid;grid-template-columns:1fr .88fr 1fr .9fr minmax(81px,1.58fr);
+  gap:3px;align-items:stretch;overflow:visible;padding:0 0 5px
+}
+[data-studio] #stage.in.brief-cabin #views .i .extra-view{display:none}
+[data-studio] #stage.in.brief-cabin #views .i :where(button,#moreViews){
+  background-color:#10131ae0;box-shadow:inset 0 0 0 1px #ffffff21;color:#f1f2f6;min-height:39px;
+  font-weight:550;font-size:11.5px;line-height:1.2;letter-spacing:-.1px;min-width:0;padding-inline:2px;border-radius:7px;
+  text-align:center;white-space:nowrap;backdrop-filter:blur(10px)
+}
+[data-studio] #stage.in.brief-cabin #views .i #moreViews{
+  display:block;width:100%;appearance:none;border:none;color-scheme:dark;
+  font-family:inherit;font-weight:550;font-size:11.5px;cursor:pointer;padding:0 16px 0 4px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='1.6'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 5px center
+}
+[data-studio] #stage.in.brief-cabin #views .i button[aria-pressed=true],
+[data-studio] #stage.in.brief-cabin #views .i #moreViews.active{background-color:#465260;box-shadow:inset 0 0 0 1px #ffffff38}
+@media(max-width:362px){
+  [data-studio] #stage.in.brief-cabin #views .i :is(button,#moreViews){font-size:10.5px}
+}
+
+
+[data-studio] #cmp #splitView{width:36px;padding:0;display:grid;place-items:center}
+[data-studio] #cmp #splitView[hidden]{display:none}
+[data-studio] #cmp #splitView:hover{background:#ffffff17}
+@media(max-width:410px){[data-studio] #cmp #splitView{width:30px}}
+@media(max-width:345px){[data-studio] #cmp button{padding-inline:6px}}

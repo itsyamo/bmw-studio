@@ -1,0 +1,20 @@
+part_id,feature,value,unit,source,confidence
+E46.S54,installation_origin_x,1450,mm,Visual fit from bore 1 crank intersection to the supplied E46 shell,estimated
+E46.S54,installation_origin_y,377,mm,Same origin in the vehicle frame,estimated
+E46.S54,installation_origin_z,77,mm,Same origin in the vehicle frame,estimated
+E46.S54,display_roll,4,deg,Exhaust side down in the modeled shell. No BMW mounting datum,estimated
+E46.S54,display_scale,1,ratio,Rigid orientation with source coordinates converted from metres to millimetres,exact
+E46.hood,hinge_x,845,mm,Display pivot fit to the supplied hood leading cowl seam,estimated
+E46.hood,hinge_y,879,mm,Display pivot fit to the supplied hood leading cowl seam,estimated
+E46.hood,full_swing,1.21,rad,Display motion from the fitted closed pose,estimated
+E46.hood,forward_slide_coefficient,54,mm,Multiplied by sine of opening angle to clear the cowl,estimated
+E46.hood,upward_slide_coefficient,52,mm,Multiplied by sine of opening angle to clear the cowl,estimated
+E46.strut,fixed_end_x,1396,mm,Estimated attachment on left and right rails,estimated
+E46.strut,fixed_end_y,757,mm,At factory ride height in shell,estimated
+E46.strut,hood_end_closed_x,1498,mm,Estimated attachment to the inner reinforcement,estimated
+E46.strut,hood_end_closed_y,777,mm,At factory ride height in shell,estimated
+E46.strut,lateral_station_abs,662,mm,Mirror at positive and negative Z,estimated
+E46.cowl,engine_skin_min_vertical,23.021,mm,454655 first hits among 600997 upward rays against the stock mesh,model sample
+E46.cowl,engine_liner_min_vertical,10.266,mm,523168 first hits among 600997 upward rays against the liner and fittings,model sample
+E46.cowl,surround_skin_min_vertical,22.876,mm,30003 first hits among 31536 upward rays against the stock mesh,model sample
+E46.cowl,surround_liner_min_vertical,8.149,mm,12915 first hits among 31536 upward rays against the liner and fittings,model sample

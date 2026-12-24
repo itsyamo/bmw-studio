@@ -1,0 +1,19 @@
+{
+  "name": "s54-engine-stand",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "vendor": "esbuild tools/three.mjs --bundle --format=esm --minify --legal-comments=inline --outfile=assets/three.js",
+    "vendor:video": "esbuild tools/codec.mjs --bundle --format=esm --minify --legal-comments=inline --outfile=../../garage/vendor/codec.js",
+    "test": "node tools/test.mjs",
+    "render": "node tools/render.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.27.0",
+    "gltf-validator": "2.0.0-dev.3.10",
+    "mediabunny": "1.66.8",
+    "playwright-core": "1.66.1",
+    "sharp": "^0.35.6",
+    "three": "0.185.1"
+  }
+}

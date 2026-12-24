@@ -1,0 +1,56 @@
+part_id,name,quantity,material,group,removal_step,master,quantity_in_engine,subassembly,sequence,removal_direction,removal_distance_mm,blocked_by,fastened_by,catalog,dimension_confidence,notes,service_unit
+BLK_deck_reference,Deck gauge,1,cast aluminum casting,BLK,14,BLK_deck_reference,1,Block envelope,1,"0.0,0.0,1.0",200.0,,,,estimated,Construction guide only. No production fit implied.,BLK_deck_reference
+BLK_volume_reference,Block outline,1,provisional guide,BLK,14,BLK_volume_reference,1,Outer limits,2,"0.0,0.0,1.0",200.0,,,,estimated,Construction guide only. No production fit implied.,BLK_volume_reference
+HED_volume_reference,Cylinder head outline,1,provisional guide,HED,14,HED_volume_reference,1,Outer limits,3,"0.0,0.0,1.0",200.0,,,,estimated,Construction guide only. No production fit implied.,HED_volume_reference
+ROT_axis_crank,Crankshaft axis,1,construction blue,ROT,14,ROT_axis_crank,1,Crank axis,4,"0.0,0.0,1.0",200.0,,,,exact,Construction guide only. No production fit implied.,ROT_axis_crank
+ROT_main_reference_m1,Main station 1,1,forged steel,ROT,14,ROT_main_reference_m1,1,Main stations,5,"0.0,0.0,1.0",200.0,,,,estimated,Construction guide only. No production fit implied.,ROT_main_reference_m1
+ROT_main_reference_m2,Main station 2,1,forged steel,ROT,14,ROT_main_reference_m2,1,Main stations,6,"0.0,0.0,1.0",200.0,,,,estimated,Construction guide only. No production fit implied.,ROT_main_reference_m2
+ROT_main_reference_m3,Main station 3,1,forged steel,ROT,14,ROT_main_reference_m3,1,Main stations,7,"0.0,0.0,1.0",200.0,,,,estimated,Construction guide only. No production fit implied.,ROT_main_reference_m3
+ROT_main_reference_m4,Main station 4,1,forged steel,ROT,14,ROT_main_reference_m4,1,Main stations,8,"0.0,0.0,1.0",200.0,,,,estimated,Construction guide only. No production fit implied.,ROT_main_reference_m4
+ROT_main_reference_m5,Main station 5,1,forged steel,ROT,14,ROT_main_reference_m5,1,Main stations,9,"0.0,0.0,1.0",200.0,,,,estimated,Construction guide only. No production fit implied.,ROT_main_reference_m5
+ROT_main_reference_m6,Thrust station 6,1,provisional guide,ROT,14,ROT_main_reference_m6,1,Main stations,10,"0.0,0.0,1.0",200.0,,,,estimated,Construction guide only. No production fit implied.,ROT_main_reference_m6
+ROT_main_reference_m7,Main station 7,1,forged steel,ROT,14,ROT_main_reference_m7,1,Main stations,11,"0.0,0.0,1.0",200.0,,,,estimated,Construction guide only. No production fit implied.,ROT_main_reference_m7
+HED_axis_intake,Intake cam axis,1,provisional guide,HED,14,HED_axis_intake,1,Provisional cams,12,"0.0,0.0,1.0",200.0,,,,estimated,Construction guide only. No production fit implied.,HED_axis_intake
+HED_axis_exhaust,Exhaust cam axis,1,provisional guide,HED,14,HED_axis_exhaust,1,Provisional cams,13,"0.0,0.0,1.0",200.0,,,,estimated,Construction guide only. No production fit implied.,HED_axis_exhaust
+BLK_bore_c1,Bore 1,1,transparent reference envelope,BLK,14,BLK_bore,6,Cylinder axes,14,"0.0,0.0,1.0",200.0,,,,estimated,Construction guide only. No production fit implied.,BLK_bore_c1
+BLK_axis_c1,Bore axis 1,1,construction blue,BLK,14,BLK_axis,6,Cylinder axes,15,"0.0,0.0,1.0",200.0,,,,exact,Construction guide only. No production fit implied.,BLK_axis_c1
+ROT_journal_c1,Crankpin 1,1,ground steel,ROT,14,ROT_crankpin,6,Pin centres,16,"0.0,0.0,1.0",200.0,,,,estimated,Construction guide only. No production fit implied.,ROT_journal_c1
+ROT_wrist_c1,Wrist pin 1,1,ground steel,ROT,14,ROT_wrist,6,Pin centres,17,"0.0,0.0,1.0",200.0,,,,estimated,Construction guide only. No production fit implied.,ROT_wrist_c1
+ROT_pinlink_c1,Connecting line 1,1,construction blue,ROT,14,ROT_pinlink,6,Pin centres,18,"0.0,0.0,1.0",200.0,,,,exact,Construction guide only. No production fit implied.,ROT_pinlink_c1
+ROT_throw_c1,Throw 1,1,construction blue,ROT,14,ROT_throw,6,Pin centres,19,"0.0,0.0,1.0",200.0,,,,exact,Construction guide only. No production fit implied.,ROT_throw_c1
+ROT_piston_limit_c1,Piston envelope 1,1,machined aluminum,ROT,14,ROT_piston_limit,6,Piston crowns,20,"0.0,0.0,1.0",200.0,,,,estimated,Construction guide only. No production fit implied.,ROT_piston_limit_c1
+BLK_bore_c2,Bore 2,1,transparent reference envelope,BLK,14,BLK_bore,6,Cylinder axes,21,"0.0,0.0,1.0",200.0,,,,estimated,Construction guide only. No production fit implied.,BLK_bore_c2
+BLK_axis_c2,Bore axis 2,1,construction blue,BLK,14,BLK_axis,6,Cylinder axes,22,"0.0,0.0,1.0",200.0,,,,exact,Construction guide only. No production fit implied.,BLK_axis_c2
+ROT_journal_c2,Crankpin 2,1,ground steel,ROT,14,ROT_crankpin,6,Pin centres,23,"0.0,0.0,1.0",200.0,,,,estimated,Construction guide only. No production fit implied.,ROT_journal_c2
+ROT_wrist_c2,Wrist pin 2,1,ground steel,ROT,14,ROT_wrist,6,Pin centres,24,"0.0,0.0,1.0",200.0,,,,estimated,Construction guide only. No production fit implied.,ROT_wrist_c2
+ROT_pinlink_c2,Connecting line 2,1,construction blue,ROT,14,ROT_pinlink,6,Pin centres,25,"0.0,0.0,1.0",200.0,,,,exact,Construction guide only. No production fit implied.,ROT_pinlink_c2
+ROT_throw_c2,Throw 2,1,construction blue,ROT,14,ROT_throw,6,Pin centres,26,"0.0,0.0,1.0",200.0,,,,exact,Construction guide only. No production fit implied.,ROT_throw_c2
+ROT_piston_limit_c2,Piston envelope 2,1,machined aluminum,ROT,14,ROT_piston_limit,6,Piston crowns,27,"0.0,0.0,1.0",200.0,,,,estimated,Construction guide only. No production fit implied.,ROT_piston_limit_c2
+BLK_bore_c3,Bore 3,1,transparent reference envelope,BLK,14,BLK_bore,6,Cylinder axes,28,"0.0,0.0,1.0",200.0,,,,estimated,Construction guide only. No production fit implied.,BLK_bore_c3
+BLK_axis_c3,Bore axis 3,1,construction blue,BLK,14,BLK_axis,6,Cylinder axes,29,"0.0,0.0,1.0",200.0,,,,exact,Construction guide only. No production fit implied.,BLK_axis_c3
+ROT_journal_c3,Crankpin 3,1,ground steel,ROT,14,ROT_crankpin,6,Pin centres,30,"0.0,0.0,1.0",200.0,,,,estimated,Construction guide only. No production fit implied.,ROT_journal_c3
+ROT_wrist_c3,Wrist pin 3,1,ground steel,ROT,14,ROT_wrist,6,Pin centres,31,"0.0,0.0,1.0",200.0,,,,estimated,Construction guide only. No production fit implied.,ROT_wrist_c3
+ROT_pinlink_c3,Connecting line 3,1,construction blue,ROT,14,ROT_pinlink,6,Pin centres,32,"0.0,0.0,1.0",200.0,,,,exact,Construction guide only. No production fit implied.,ROT_pinlink_c3
+ROT_throw_c3,Throw 3,1,construction blue,ROT,14,ROT_throw,6,Pin centres,33,"0.0,0.0,1.0",200.0,,,,exact,Construction guide only. No production fit implied.,ROT_throw_c3
+ROT_piston_limit_c3,Piston envelope 3,1,machined aluminum,ROT,14,ROT_piston_limit,6,Piston crowns,34,"0.0,0.0,1.0",200.0,,,,estimated,Construction guide only. No production fit implied.,ROT_piston_limit_c3
+BLK_bore_c4,Bore 4,1,transparent reference envelope,BLK,14,BLK_bore,6,Cylinder axes,35,"0.0,0.0,1.0",200.0,,,,estimated,Construction guide only. No production fit implied.,BLK_bore_c4
+BLK_axis_c4,Bore axis 4,1,construction blue,BLK,14,BLK_axis,6,Cylinder axes,36,"0.0,0.0,1.0",200.0,,,,exact,Construction guide only. No production fit implied.,BLK_axis_c4
+ROT_journal_c4,Crankpin 4,1,ground steel,ROT,14,ROT_crankpin,6,Pin centres,37,"0.0,0.0,1.0",200.0,,,,estimated,Construction guide only. No production fit implied.,ROT_journal_c4
+ROT_wrist_c4,Wrist pin 4,1,ground steel,ROT,14,ROT_wrist,6,Pin centres,38,"0.0,0.0,1.0",200.0,,,,estimated,Construction guide only. No production fit implied.,ROT_wrist_c4
+ROT_pinlink_c4,Connecting line 4,1,construction blue,ROT,14,ROT_pinlink,6,Pin centres,39,"0.0,0.0,1.0",200.0,,,,exact,Construction guide only. No production fit implied.,ROT_pinlink_c4
+ROT_throw_c4,Throw 4,1,construction blue,ROT,14,ROT_throw,6,Pin centres,40,"0.0,0.0,1.0",200.0,,,,exact,Construction guide only. No production fit implied.,ROT_throw_c4
+ROT_piston_limit_c4,Piston envelope 4,1,machined aluminum,ROT,14,ROT_piston_limit,6,Piston crowns,41,"0.0,0.0,1.0",200.0,,,,estimated,Construction guide only. No production fit implied.,ROT_piston_limit_c4
+BLK_bore_c5,Bore 5,1,transparent reference envelope,BLK,14,BLK_bore,6,Cylinder axes,42,"0.0,0.0,1.0",200.0,,,,estimated,Construction guide only. No production fit implied.,BLK_bore_c5
+BLK_axis_c5,Bore axis 5,1,construction blue,BLK,14,BLK_axis,6,Cylinder axes,43,"0.0,0.0,1.0",200.0,,,,exact,Construction guide only. No production fit implied.,BLK_axis_c5
+ROT_journal_c5,Crankpin 5,1,ground steel,ROT,14,ROT_crankpin,6,Pin centres,44,"0.0,0.0,1.0",200.0,,,,estimated,Construction guide only. No production fit implied.,ROT_journal_c5
+ROT_wrist_c5,Wrist pin 5,1,ground steel,ROT,14,ROT_wrist,6,Pin centres,45,"0.0,0.0,1.0",200.0,,,,estimated,Construction guide only. No production fit implied.,ROT_wrist_c5
+ROT_pinlink_c5,Connecting line 5,1,construction blue,ROT,14,ROT_pinlink,6,Pin centres,46,"0.0,0.0,1.0",200.0,,,,exact,Construction guide only. No production fit implied.,ROT_pinlink_c5
+ROT_throw_c5,Throw 5,1,construction blue,ROT,14,ROT_throw,6,Pin centres,47,"0.0,0.0,1.0",200.0,,,,exact,Construction guide only. No production fit implied.,ROT_throw_c5
+ROT_piston_limit_c5,Piston envelope 5,1,machined aluminum,ROT,14,ROT_piston_limit,6,Piston crowns,48,"0.0,0.0,1.0",200.0,,,,estimated,Construction guide only. No production fit implied.,ROT_piston_limit_c5
+BLK_bore_c6,Bore 6,1,transparent reference envelope,BLK,14,BLK_bore,6,Cylinder axes,49,"0.0,0.0,1.0",200.0,,,,estimated,Construction guide only. No production fit implied.,BLK_bore_c6
+BLK_axis_c6,Bore axis 6,1,construction blue,BLK,14,BLK_axis,6,Cylinder axes,50,"0.0,0.0,1.0",200.0,,,,exact,Construction guide only. No production fit implied.,BLK_axis_c6
+ROT_journal_c6,Crankpin 6,1,ground steel,ROT,14,ROT_crankpin,6,Pin centres,51,"0.0,0.0,1.0",200.0,,,,estimated,Construction guide only. No production fit implied.,ROT_journal_c6
+ROT_wrist_c6,Wrist pin 6,1,ground steel,ROT,14,ROT_wrist,6,Pin centres,52,"0.0,0.0,1.0",200.0,,,,estimated,Construction guide only. No production fit implied.,ROT_wrist_c6
+ROT_pinlink_c6,Connecting line 6,1,construction blue,ROT,14,ROT_pinlink,6,Pin centres,53,"0.0,0.0,1.0",200.0,,,,exact,Construction guide only. No production fit implied.,ROT_pinlink_c6
+ROT_throw_c6,Throw 6,1,construction blue,ROT,14,ROT_throw,6,Pin centres,54,"0.0,0.0,1.0",200.0,,,,exact,Construction guide only. No production fit implied.,ROT_throw_c6
+ROT_piston_limit_c6,Piston envelope 6,1,machined aluminum,ROT,14,ROT_piston_limit,6,Piston crowns,55,"0.0,0.0,1.0",200.0,,,,estimated,Construction guide only. No production fit implied.,ROT_piston_limit_c6

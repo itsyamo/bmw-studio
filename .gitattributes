@@ -1,0 +1,17 @@
+# Keep the runtime and the editable S54 scene byte-for-byte across checkouts.
+*.bin binary
+*.glb binary
+*.blend binary
+*.hdr binary
+*.jpg binary
+*.png binary
+*.webp binary
+*.mp4 binary
+*.mp3 binary
+*.woff2 binary
+*.cmd text eol=crlf
+
+# Preserve the vendor's shader strings when regenerating the three.js bundle.
+e46/s54-engine/assets/three.js linguist-generated=true -whitespace
+g80/engine.js linguist-generated=true
+garage/vendor/codec.js linguist-generated=true

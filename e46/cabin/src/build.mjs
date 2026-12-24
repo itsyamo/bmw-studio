@@ -1,0 +1,13 @@
+// Builds e46/cabin: shapes -> daylight -> cabin.bin.   node build.mjs [--draft] [--only=dash,seat] [--cache=dir]
+import {Worker,isMainThread,parentPort,workerData} from 'node:worker_threads';
+import fs from 'node:fs';import os from 'node:os';import path from 'node:path';
+const here=path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/,'$1'));
+const FILES=['dash','cluster','stack','wheel','console','seat','rear','doors','liner','floor'].filter(f=>fs.existsSync(path.join(here,f+'.mjs')));
+if(!isMainThread){const m=await import('./'+workerData.file+'.mjs');const t=Date.now();const L=await m.tasks[workerData.task](workerData.q);const out=[];const tr=[];for(const[mat,g,o]of L){if(!g||!g.i.length)continue;const e={mat,p:g.p,n:g.n,i:g.i,uv:g.uv||null,o:o||null};out.push(e);for(const a of[g.p,g.n,g.i,g.uv])if(a&&!tr.includes(a.buffer))tr.push(a.buffer)}parentPort.postMessage({out,ms:Date.now()-t},tr)}
+else{
+  const arg=k=>process.argv.find(a=>a.startsWith('--'+k+'='))?.split('=')[1],draft=process.argv.includes('--draft'),q=draft?2:1,only=arg('only')?.split(','),cache=path.resolve(arg('cache')||path.join(os.tmpdir(),'e46-cabin'),draft?'d':'f');fs.mkdirSync(cache,{recursive:true});
+  const job=[];for(const f of FILES){const m=await import('./'+f+'.mjs');for(const t of Object.keys(m.tasks))if(!only||only.includes(f)||only.includes(t)||!fs.existsSync(path.join(cache,f+'.'+t+'.bin')))job.push([f,t])}
+  const all=[];for(const f of FILES){const m=await import('./'+f+'.mjs');for(const t of Object.keys(m.tasks))all.push([f,t])}
+  const put=(file,L)=>{const head=L.map(e=>({mat:e.mat,o:e.o,np:e.p.length,ni:e.i.length,uv:!!e.uv})),h=Buffer.from(JSON.stringify(head)),b=[Buffer.from(new Uint32Array([h.length]).buffer),h];for(const e of L)for(const a of[e.p,e.n,e.uv,e.i])if(a)b.push(Buffer.from(a.buffer,a.byteOffset,a.byteLength));fs.writeFileSync(file,Buffer.concat(b))};
+  let run=0;const N=Math.min(+(arg("jobs")||5),job.length);await Promise.all(Array.from({length:N},async()=>{while(run<job.length){const[f,t]=job[run++];const r=await new Promise((ok,no)=>{const w=new Worker(new URL(import.meta.url),{workerData:{file:f,task:t,q},resourceLimits:{maxOldGenerationSizeMb:3000}});w.on('message',ok);w.on('error',e=>{console.error(f,t,e);no(e)})});put(path.join(cache,f+'.'+t+'.bin'),r.out);console.log(`${(f+'.'+t).padEnd(18)} ${String(r.out.reduce((s,e)=>s+e.i.length/3,0)|0).padStart(7)} tri  ${(r.ms/1000).toFixed(1)}s`)}}));
+  const {bake}=await import('./bake.mjs');await bake(all.map(([f,t])=>path.join(cache,f+'.'+t+'.bin')),{out:path.resolve(here,'..'),draft,rays:+(arg('rays')||(draft?48:160)),cache})}

@@ -1,0 +1,80 @@
+{
+  "spec": {
+    "bore": 87,
+    "pitch": 91,
+    "stroke": 91,
+    "cylinders": 6,
+    "mains": 7,
+    "mainD": 60,
+    "rodD": 49,
+    "rodLength": 139,
+    "pinD": 21,
+    "pistonD": 86.965,
+    "mainClearance": [
+      0.02,
+      0.05
+    ],
+    "endPlay": [
+      0.08,
+      0.16
+    ],
+    "compression": 11.5,
+    "thrust": 6,
+    "firing": [
+      1,
+      5,
+      3,
+      6,
+      2,
+      4
+    ],
+    "pinOffset": 0
+  },
+  "envelope": {
+    "mainX": [
+      -45.5,
+      45.5,
+      136.5,
+      227.5,
+      318.5,
+      409.5,
+      500.5
+    ],
+    "mainBand": 20,
+    "thrustBand": 24.94,
+    "rodBand": 16,
+    "deck": 217,
+    "gasket": 0.65,
+    "headHeight": 146,
+    "pistonHeight": 55.2,
+    "compressionHeight": 32.19,
+    "pinLength": 57,
+    "panDrop": 60,
+    "frontX": -55,
+    "rearX": 520,
+    "deckWidth": 155,
+    "headFrontX": -105,
+    "headRearX": 520,
+    "headWidth": 220,
+    "camY": 60,
+    "camAboveHeadFace": 135
+  },
+  "drawing": {
+    "deckGauge": 9,
+    "gaugeCorner": 8,
+    "gaugeBevel": 0.7,
+    "boreWall": 0.7,
+    "edgeBreak": 0.6,
+    "guideRod": 4,
+    "rodEye": 3,
+    "strokeMark": 0.8,
+    "pinLink": 2.5,
+    "axisR": 1,
+    "markerR": 1.4,
+    "camRingR": 15,
+    "ringWidth": 2,
+    "camMarker": 1.5,
+    "camShaftR": 3,
+    "boxStroke": 0.55
+  }
+}
